@@ -12,7 +12,17 @@
 </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Side 3D Studio — Product Visuals That Sell</title>
+  <title>3D Product Visualization &amp; CGI Animation | Side 3D Studio</title>
+  <meta name="description" content="Photorealistic 3D product renders, technical VMC and CGI product animation, ecommerce branding and web UI/UX by Side 3D Studio. Tell me about your project." />
+  <link rel="canonical" href="https://lorenzocordioli02.github.io/Side3D/" />
+  <meta name="theme-color" content="#141210" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Side 3D Studio" />
+  <meta property="og:title" content="3D Product Visualization &amp; CGI Animation | Side 3D Studio" />
+  <meta property="og:description" content="Photorealistic 3D product renders, technical VMC and CGI product animation, ecommerce branding and web UI/UX by Side 3D Studio." />
+  <meta property="og:url" content="https://lorenzocordioli02.github.io/Side3D/" />
+  <meta property="og:image" content="https://lorenzocordioli02.github.io/Side3D/Assets/3d%20Render/ROKU_Gin/ROKU%20COMP1.webp" />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" type="image/png" href="Assets/Graphics/Icona%20%20SIDE.png" />
   <link rel="apple-touch-icon" href="Assets/Graphics/Icona%20%20SIDE.png" />
   <script>document.documentElement.classList.replace('no-js', 'js');</script>
@@ -21,7 +31,7 @@
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Questrial&display=swap" rel="stylesheet" />
 
   <!--
-    SIDE 3D STUDIO — V4
+    SIDE 3D STUDIO — V5 (sezioni ridisposte: about, how it works, video in monitor, portfolio a fasce)
     · Colori: identici alla V3 (stessi token in :root).
     · Font: Questrial (titoli) + IBM Plex Mono (testi, etichette).
     · Funzioni invariate: setLang EN/IT, openCarousel + array immagini,
@@ -196,7 +206,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 1.25rem;
-      padding: 0 var(--pad-x);
+      padding: 0 max(var(--pad-x), calc((100% - var(--max)) / 2));   /* logo and CTA on the grid margins */
       color: var(--ink);
       background: rgba(245,243,239,0.86);
       -webkit-backdrop-filter: blur(16px);
@@ -209,15 +219,6 @@
       background: rgba(20,18,16,0.84);
       border-bottom-color: rgba(245,243,239,0.08);
     }
-    /* Over a pinned project panel the bar lets the panel colour show through */
-    .js .nav.is-clear {
-      background: transparent;
-      -webkit-backdrop-filter: none;
-      backdrop-filter: none;
-      border-bottom-color: transparent;
-    }
-    .js .nav.is-clear .nav-links a { opacity: 1; }
-    .js .nav.is-clear .lang-btn.active { color: inherit; text-decoration: underline; text-underline-offset: 4px; }
     .js .nav.at-top {
       background: transparent;
       -webkit-backdrop-filter: none;
@@ -303,6 +304,16 @@
       text-align: left;
     }
     .btn-light { --btn-bg: var(--bg); --btn-fg: var(--ink); --btn-bg-h: var(--gold); --btn-fg-h: var(--ink); }
+    /* Outline variant (hero): same split shape, thin border, fills on hover */
+    .btn-outline { --btn-line: rgba(245,243,239,0.6); --btn-bg-h: var(--bg); --btn-fg-h: var(--ink); }
+    .btn-outline .btn-label,
+    .btn-outline .btn-arrow { background: transparent; color: inherit; box-shadow: inset 0 0 0 1px var(--btn-line); }
+    .btn-outline:hover .btn-label,
+    .btn-outline:hover .btn-arrow { box-shadow: inset 0 0 0 1px var(--btn-bg-h); }
+    /* Brand colours for the three service CTAs: label and arrow square share the colour */
+    .btn-lav   { --btn-bg: var(--lavender); --btn-fg: var(--ink); --btn-bg-h: var(--ink); --btn-fg-h: var(--bg); }
+    .btn-terra { --btn-bg: var(--terra);    --btn-fg: var(--bg);  --btn-bg-h: var(--ink); --btn-fg-h: var(--bg); }
+    .btn-gold  { --btn-bg: var(--gold);     --btn-fg: var(--ink); --btn-bg-h: var(--ink); --btn-fg-h: var(--bg); }
     .btn-label, .btn-arrow {
       display: flex;
       align-items: center;
@@ -376,7 +387,7 @@
       position: absolute;
       z-index: 1;
       top: 50%;
-      right: calc(var(--pad-x) * 0.25);
+      right: max(calc(var(--pad-x) * 0.25), calc((100% - var(--max)) / 2 - 3.875rem));   /* rings end on the grid margin */
       width: min(56vw, 800px);
       aspect-ratio: 1;
       transform: translateY(-50%);
@@ -454,15 +465,17 @@
 
     .hero-eyebrow {
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       gap: 0.85rem;
+      max-width: min(40rem, 44vw);      /* a longer line that always ends before the rings */
       margin-top: 1.8rem;
+      line-height: 1.65;
       font-size: clamp(0.84rem, 1.05vw, 0.98rem);
       color: rgba(245,243,239,0.78);
       opacity: 0;
       animation: fadeUp 0.9s 0.8s var(--ease) forwards;
     }
-    .hero-eyebrow::before { content: ''; width: 30px; height: 1px; background: var(--gold); flex-shrink: 0; }
+    .hero-eyebrow::before { content: ''; width: 30px; height: 1px; margin-top: 0.82em; background: var(--gold); flex-shrink: 0; }   /* dash on the first line */
     .hero-btns {
       display: flex;
       flex-wrap: wrap;
@@ -475,7 +488,7 @@
     .hero-scroll {
       position: absolute;
       z-index: 3;
-      right: var(--pad-x);
+      right: max(var(--pad-x), calc((100% - var(--max)) / 2));
       bottom: calc(var(--strip-h) + 2.2rem);
       display: flex;
       align-items: center;
@@ -537,7 +550,7 @@
     .strip-item:nth-child(5n+3) .dot { background: var(--lavender); }
 
     /* ─── INTRO: statement + numbers ──────────────────── */
-    .intro { position: relative; background: var(--bg); padding: var(--section-y) 0 clamp(4rem, 8vw, 7rem); }
+    .intro { position: relative; background: var(--bg); padding: var(--section-y) 0 calc(var(--section-y) / 2); }   /* followed by a section on the same background */
     .statement {
       max-width: 62rem;
       margin: clamp(2.75rem, 6vw, 4.75rem) auto;
@@ -619,7 +632,7 @@
       margin-top: clamp(2.25rem, 5vw, 4rem);
     }
     .chapter-head .section-title { grid-column: 1 / -1; }
-    .chapter-head .section-sub   { grid-column: 7 / -1; }
+    .chapter-head .section-sub   { grid-column: 1 / -1; max-width: 56ch; }   /* under the title, on the left margin */
     .section-title {
       font-family: var(--display);
       font-weight: 400;
@@ -661,84 +674,76 @@
     }
     .subsection-label span:last-child { color: var(--terra); }
 
-    /* ─── PORTFOLIO ───────────────────────────────────── */
-    #portfolio { background: var(--bg); padding: 0 0 var(--section-y); }
-    .portfolio-start { padding-top: var(--section-y); }
+    /* ─── WORK · SECTIONS 5–7 ─────────────────────────── */
+    #portfolio { scroll-margin-top: calc(var(--nav-h) - 1px); }
 
-    /* ─── SAAS CONTENT SPOTLIGHT ──────────────────────
-       A language of its own: soft rounded UI, centred layout,
-       sentence-case type, an app window that stands up on scroll. */
-    .saas {
+    /* 5 · 6 — video showcases: header on the background, a monitor for the main video, a strip of clips */
+    .showcase {
       position: relative;
-      margin: clamp(0.75rem, 2vw, 1.5rem) clamp(0.6rem, 1.8vw, 1.75rem) 0;
-      padding: clamp(4rem, 8vw, 7rem) var(--pad-x) clamp(4rem, 8vw, 6.5rem);
-      border-radius: clamp(22px, 3vw, 36px);
-      background: var(--lavender);
-      color: var(--ink);
+      padding: var(--section-y) 0;
       overflow: hidden;
       isolation: isolate;
     }
-    .saas-glow { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
-    .saas-glow span { position: absolute; border-radius: 50%; filter: blur(60px); }
-    .saas-glow .g1 {
-      width: min(560px, 70vw); aspect-ratio: 1;
-      top: -16%; right: -8%;
+    .showcase--dark {                                  /* 5 · same dark background and soft lights as the hero */
+      background: var(--chapter-bg);
+      color: var(--bg);
+      padding-bottom: calc(var(--section-y) / 2);       /* followed by a similar section */
+    }
+    .showcase--lav {                                   /* 6 · background of the former SaaS spotlight */
+      background: var(--lavender);
+      color: var(--ink);
+    }
+    .showcase-glow { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+    .showcase-glow span { position: absolute; border-radius: 50%; filter: blur(70px); }
+    .showcase--dark .g1 {
+      width: min(620px, 68vw); aspect-ratio: 1; top: -8%; right: -2%;
+      background: radial-gradient(circle, rgba(200,201,221,0.18) 0%, transparent 70%);
+      animation: blobDrift 14s ease-in-out infinite alternate;
+    }
+    .showcase--dark .g2 {
+      width: min(480px, 56vw); aspect-ratio: 1; bottom: 4%; left: 16%;
+      background: radial-gradient(circle, rgba(209,154,90,0.16) 0%, transparent 70%);
+      animation: blobDrift 10s ease-in-out infinite alternate-reverse;
+    }
+    .showcase--dark .g3 {
+      width: min(340px, 40vw); aspect-ratio: 1; top: 40%; right: 12%;
+      background: radial-gradient(circle, rgba(163,80,71,0.26) 0%, transparent 70%);
+      animation: blobDrift 16s ease-in-out infinite alternate;
+    }
+    .showcase--lav .showcase-glow span { filter: blur(60px); }
+    .showcase--lav .g1 {
+      width: min(560px, 70vw); aspect-ratio: 1; top: -12%; right: -8%;
       background: radial-gradient(circle, rgba(209,154,90,0.45) 0%, transparent 70%);
       animation: blobDrift 14s ease-in-out infinite alternate;
     }
-    .saas-glow .g2 {
-      width: min(480px, 64vw); aspect-ratio: 1;
-      bottom: -18%; left: -8%;
+    .showcase--lav .g2 {
+      width: min(480px, 64vw); aspect-ratio: 1; bottom: -12%; left: -8%;
       background: radial-gradient(circle, rgba(163,80,71,0.28) 0%, transparent 70%);
       animation: blobDrift 12s ease-in-out infinite alternate-reverse;
     }
-    .saas-glow .g3 {
-      width: min(1000px, 96vw); aspect-ratio: 16 / 10;
-      top: 62%; left: 50%;
+    .showcase--lav .g3 {
+      width: min(1100px, 100vw); aspect-ratio: 16 / 10; top: 66%; left: 50%;
       transform: translate(-50%, -50%);
-      background: radial-gradient(ellipse, rgba(250,250,248,0.6) 0%, transparent 65%);
+      background: radial-gradient(ellipse, rgba(250,250,248,0.55) 0%, transparent 65%);
     }
-    .saas-head { max-width: 860px; margin: 0 auto; text-align: center; }
-    .saas-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.6rem;
-      padding: 0.5rem 1rem 0.5rem 0.8rem;
-      border-radius: 999px;
-      background: rgba(250,250,248,0.75);
-      box-shadow: 0 0 0 1px rgba(26,23,21,0.06);
-      font-family: var(--display);
-      font-size: 0.88rem;
-      color: var(--ink);
-    }
-    .saas-badge i { width: 8px; height: 8px; border-radius: 50%; background: var(--terra); box-shadow: 0 0 0 4px rgba(163,80,71,0.18); flex-shrink: 0; }
-    .saas-title {
-      margin-top: 1.5rem;
-      font-family: var(--display);
-      font-weight: 400;
-      font-size: clamp(2.6rem, 6.4vw, 6rem);
-      line-height: 0.98;
-      letter-spacing: -0.025em;
-    }
-    .saas-lead {
-      max-width: 52ch;
-      margin: 1.5rem auto 0;
-      font-family: var(--display);
-      font-size: clamp(1rem, 1.25vw, 1.15rem);
-      line-height: 1.65;
-      color: var(--ink-mid);
-    }
-    .saas-stage { --saas-p: 1; position: relative; margin-top: clamp(2.75rem, 5vw, 4.25rem); perspective: 1600px; }
+
+    /* Player: full grid width, so its edges line up with every other section */
+    .vplayer { margin-top: clamp(1.75rem, 3.5vw, 2.75rem); }
+
+    /* Monitor frame (main video only): the screen "stands up" while it scrolls into view */
+    .saas-stage { --saas-p: 1; position: relative; perspective: 1600px; }
     .saas-window {
       position: relative;
-      width: min(900px, 100%);
-      margin: 0 auto;
       padding: 0 10px 10px;
       border-radius: 20px;
       background: var(--chapter-bg);
       box-shadow: 0 0 0 1px rgba(26,23,21,0.08), 0 50px 90px -30px rgba(26,23,21,0.45), 0 20px 40px -20px rgba(26,23,21,0.3);
       transform-origin: 50% 100%;
       transform: rotateX(calc((1 - var(--saas-p)) * 18deg)) scale(calc(0.9 + var(--saas-p) * 0.1));
+    }
+    .showcase--dark .saas-window {
+      background: #25221f;
+      box-shadow: 0 0 0 1px rgba(245,243,239,0.12), 0 60px 120px -40px rgba(0,0,0,0.85), 0 30px 90px -50px rgba(209,154,90,0.35);
     }
     .saas-bar { display: grid; grid-template-columns: 4rem minmax(0, 1fr) 4rem; align-items: center; height: 42px; padding: 0 6px; }
     .saas-dots { display: flex; gap: 7px; }
@@ -753,221 +758,86 @@
       background: rgba(245,243,239,0.07);
       font-family: var(--display);
       font-size: 0.8rem;
-      color: rgba(245,243,239,0.75);
+      color: rgba(245,243,239,0.78);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
     .saas-screen { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 12px; background: #000; }
     .saas-screen iframe { width: 100%; height: 100%; border: 0; }
-    .saas-facts {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 0.75rem;
-      max-width: 900px;
-      margin: 1.25rem auto 0;
-    }
-    .saas-fact {
-      display: grid;
-      grid-template-columns: auto minmax(0, 1fr);
-      column-gap: 0.8rem;
-      align-items: center;
-      padding: 0.8rem 1.1rem 0.8rem 0.8rem;
-      border-radius: 16px;
-      background: rgba(250,250,248,0.94);
-      box-shadow: 0 0 0 1px rgba(26,23,21,0.05), 0 18px 40px -22px rgba(26,23,21,0.4);
-      text-align: left;
-    }
-    .saas-fact-icon { grid-row: span 2; display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 12px; }
-    .saas-fact-icon svg { width: 18px; height: 18px; }
-    .i-terra { background: var(--terra); color: var(--bg); }
-    .i-gold  { background: var(--gold); color: var(--ink); }
-    .i-ink   { background: var(--ink); color: var(--bg); }
-    .i-lav   { background: var(--lavender); color: var(--ink); }
-    .saas-fact-label { font-family: var(--mono); font-size: 0.6rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-mid); }
-    .saas-fact-value { font-family: var(--display); font-size: 0.98rem; line-height: 1.3; color: var(--ink); }
-    @media (min-width: 1360px) {
-      .saas-window { width: min(880px, 64%); }
-      .saas-facts { position: absolute; inset: 0; display: block; max-width: none; margin: 0; pointer-events: none; }
-      .saas-fact {
-        position: absolute;
-        width: 220px;
-        pointer-events: auto;
-        transform: translate3d(calc((1 - var(--saas-p)) * var(--dx)), calc((1 - var(--saas-p)) * 28px), 0);
-        opacity: calc(0.1 + var(--saas-p) * 0.9);
-      }
-      .saas-fact.f1 { --dx: -80px; left: 0;  top: 6%;  rotate: -3deg; }
-      .saas-fact.f2 { --dx: -80px; left: 0;  top: 56%; rotate: 2deg; }
-      .saas-fact.f3 { --dx: 80px;  right: 0; top: 18%; rotate: 2.5deg; }
-      .saas-fact.f4 { --dx: 80px;  right: 0; top: 66%; rotate: -2deg; }
-    }
 
-    /* Stacked panels (sticky on desktop) */
-    .stack { position: relative; margin-top: clamp(1.75rem, 3vw, 2.5rem); }
-    .panel {
-      --p-bg: var(--bg-card);
-      --p-fg: var(--ink);
-      --p-soft: var(--ink-mid);
-      --p-line: rgba(26,23,21,0.12);
-      position: relative;
+    /* Strip of clips under the monitor */
+    .vlist {
+      --vi-ring: rgba(26,23,21,0.16);
+      --vi-active: var(--terra);
       display: grid;
-      grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.25fr);
-      grid-template-areas: "top media" "bottom media";
-      grid-template-rows: auto auto;
-      align-content: center;
-      gap: 1.5rem clamp(2rem, 5vw, 5rem);
-      padding: clamp(1.75rem, 3vw, 2.75rem) var(--pad-x);
-      background: var(--p-bg);
-      color: var(--p-fg);
-      border-top: 1px solid var(--p-line);
+      grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr));
+      gap: clamp(0.5rem, 1.2vw, 0.9rem);
+      margin-top: clamp(0.9rem, 1.8vw, 1.25rem);
     }
-    .panel:nth-child(2) { --p-bg: var(--bg-warm); }
-    .panel:nth-child(3) { --p-bg: var(--lavender);   --p-line: rgba(26,23,21,0.14); }
-    .panel:nth-child(4) { --p-bg: var(--ink-light);  --p-soft: var(--ink); --p-line: rgba(26,23,21,0.18); }
-    .panel:nth-child(5) { --p-bg: var(--ink-mid);    --p-fg: var(--bg); --p-soft: rgba(245,243,239,0.78); --p-line: rgba(245,243,239,0.14); }
-    .panel:nth-child(6) { --p-bg: var(--chapter-bg); --p-fg: var(--bg); --p-soft: rgba(245,243,239,0.72); --p-line: rgba(245,243,239,0.12); }
-
-    .panel-top {
-      grid-area: top;
-      align-self: start;
-      display: grid;
-      grid-template-columns: 4.25rem minmax(0, 1fr);
-      align-items: baseline;
-    }
-    .panel-index { font-size: 0.95rem; font-weight: 500; }
-    .panel-index span { margin-left: 0.15rem; font-size: 0.72rem; opacity: 0.55; }
-    .panel-title {
-      font-family: var(--mono);
-      font-weight: 500;
-      font-size: clamp(1rem, 1.35vw, 1.2rem);
-      line-height: 1.35;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-    }
-    .panel-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.9rem; }
-    .chip {
-      display: inline-flex;
-      align-items: center;
-      padding: 0.3rem 0.7rem;
-      border: 1px solid currentColor;
-      border-radius: 999px;
-      font-size: 0.64rem;
-      line-height: 1.2;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-    }
-    .panel-bottom { grid-area: bottom; align-self: end; padding-left: 4.25rem; }
-    .panel-desc { max-width: 46ch; margin-bottom: 1.6rem; font-size: 0.88rem; line-height: 1.75; color: var(--p-soft); }
-    .panel[data-theme="dark"] .btn { --btn-bg: var(--bg); --btn-fg: var(--ink); --btn-bg-h: var(--gold); --btn-fg-h: var(--ink); }
-
-    .panel-media {
-      grid-area: media;
-      position: relative;
-      width: 100%;
-      aspect-ratio: 4 / 3;
-      padding: 6px;
-      border: 1px solid var(--p-line);
-      cursor: zoom-in;
-    }
-    .panel-frame { position: relative; width: 100%; height: 100%; overflow: hidden; background: var(--rule-mid); }
-    .panel-frame img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.1s var(--ease); }
-    .panel-media:hover .panel-frame img { transform: scale(1.035); }
-
-    /* "Render buckets" overlay — created by JS, removed after the reveal */
-    .buckets {
-      position: absolute;
-      inset: 0;
-      z-index: 2;
-      display: grid;
-      grid-template-columns: repeat(var(--cols), 1fr);
-      grid-template-rows: repeat(var(--rows), 1fr);
-      pointer-events: none;
-    }
-    .buckets i { background: var(--chapter-bg); box-shadow: inset 0 0 0 0.5px rgba(245,243,239,0.07); transition: opacity 0.35s ease; }
-    .buckets i.on { box-shadow: inset 0 0 0 1px var(--gold); }
-    .buckets i.done { opacity: 0; }
-
-    @media (min-width: 900px) and (min-height: 640px) {
-      .panel {
-        position: sticky;
-        top: 0;
-        height: 100vh;
-        height: 100svh;
-        padding-top: calc(var(--nav-h) + clamp(1.25rem, 2.4vw, 2.25rem));
-      }
-      .panel-media { max-height: calc(100svh - var(--nav-h) - 5.5rem); }
-    }
-
-    /* ─── CHAPTER 01: SCREENING ROOM (one screen + clip strip) ── */
-    .cinema {
-      position: relative;
-      padding: var(--section-y) 0;
-      background: #000;                            /* completely black */
-      color: var(--bg);
-      overflow: hidden;
-      isolation: isolate;
-    }
-    /* Screen + strip always fit in one view (strip ≈ 0.675 × width in height) */
-    .cinema-player {
-      max-width: min(100%, calc((100svh - var(--nav-h) - 4.5rem) / 0.675));
-      margin: clamp(1.5rem, 3vw, 2.25rem) auto 0;
-    }
-    .cinema-screen {
-      position: relative;
-      aspect-ratio: 16 / 9;
-      overflow: hidden;
-      background: #000;
-      border-radius: var(--radius);
-      box-shadow: 0 0 0 1px rgba(245,243,239,0.12);
-    }
-    .cinema-screen iframe { width: 100%; height: 100%; border: 0; }
-    .cinema-list {
-      display: grid;
-      grid-template-columns: repeat(6, minmax(0, 1fr));
-      gap: clamp(0.5rem, 1.2vw, 1rem);
-      margin-top: clamp(0.75rem, 1.6vw, 1.25rem);
-    }
-    .cinema-item {
+    .showcase--dark .vlist { --vi-ring: rgba(245,243,239,0.16); --vi-active: var(--gold); }
+    .vitem {
       position: relative;
       display: block;
       width: 100%;
       aspect-ratio: 16 / 9;
       overflow: hidden;
-      border-radius: var(--radius);
+      border-radius: 8px;
       background: #000;
-      box-shadow: 0 0 0 1px rgba(245,243,239,0.14);
-      opacity: 0.55;
-      filter: saturate(0.4);
+      box-shadow: 0 0 0 1px var(--vi-ring);
+      opacity: 0.62;
+      filter: saturate(0.5);
       transition: opacity 0.3s, filter 0.3s, box-shadow 0.3s;
     }
-    .cinema-item img { width: 100%; height: 100%; object-fit: cover; }
-    .cinema-item::before {
+    .vitem img { width: 100%; height: 100%; object-fit: cover; }
+    .vitem::before {
       content: '';
       position: absolute;
-      top: 50%; left: 50%;
-      z-index: 1;
+      top: 46%; left: 50%;
+      z-index: 2;
       width: 30px; height: 30px;
       transform: translate(-50%, -50%);
       background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Ccircle cx='15' cy='15' r='15' fill='%23141210' fill-opacity='.65'/%3E%3Cpath d='M12.5 10l7.5 5-7.5 5z' fill='%23F5F3EF'/%3E%3C/svg%3E") center / 100% no-repeat;
       transition: opacity 0.3s;
     }
-    .cinema-item:hover, .cinema-item:focus-visible { opacity: 0.92; filter: none; }
-    .cinema-item.is-active { opacity: 1; filter: none; box-shadow: 0 0 0 2px var(--gold); }
-    .cinema-item.is-active::before { opacity: 0; }
-    .cinema-num {
+    .vitem::after { content: ''; position: absolute; inset: 45% 0 0; z-index: 1; background: linear-gradient(to top, rgba(0,0,0,0.78), transparent); }
+    .vitem-label {
       position: absolute;
-      left: 0.55rem;
-      bottom: 0.4rem;
-      z-index: 1;
-      display: flex;
-      align-items: center;
-      gap: 0.4rem;
-      font-size: 0.68rem;
+      left: 0.65rem; right: 0.65rem; bottom: 0.5rem;
+      z-index: 2;
+      display: block;
+      font-size: 0.64rem;
       letter-spacing: 0.06em;
+      text-transform: uppercase;
+      text-align: left;
       color: var(--bg);
-      text-shadow: 0 1px 8px rgba(0,0,0,0.75);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
-    .cinema-item.is-active .cinema-num::after { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--gold); }
+    .vitem-num { margin-right: 0.45rem; opacity: 0.8; }
+    .vitem:hover, .vitem:focus-visible { opacity: 0.95; filter: none; }
+    .vitem.is-active { opacity: 1; filter: none; box-shadow: 0 0 0 2px var(--vi-active); }
+    .vitem.is-active::before { opacity: 0; }
+    .vitem.is-active .vitem-num::after {
+      content: '';
+      display: inline-block;
+      width: 6px; height: 6px;
+      margin-left: 0.4rem;
+      border-radius: 50%;
+      background: var(--vi-active);
+      vertical-align: 0.1em;
+    }
+
+    /* One caption per clip; all share one grid cell so switching never moves the page */
+    .vp-captions { display: grid; max-width: 68ch; margin-top: clamp(1rem, 2vw, 1.4rem); font-size: 0.84rem; line-height: 1.75; color: var(--ink-mid); }
+    .vp-caption { grid-area: 1 / 1; }
+    .vp-caption[hidden] { display: block; visibility: hidden; }
+    .vp-caption strong { color: var(--ink); font-weight: 600; }
+
+    /* Lavender section: terracotta text is too light here (3.4:1), ink keeps 10.9:1 */
+    .showcase--lav .chapter-num,
+    .showcase--lav .subsection-label span:last-child { color: var(--ink); }
 
     /* Chapter elements on a dark band */
     [data-theme="dark"] .chapter-row { color: rgba(245,243,239,0.62); }
@@ -990,8 +860,6 @@
     .video-card iframe { width: 100%; height: 100%; object-fit: cover; border: none; }
     .video-card video:fullscreen,
     .video-card video:-webkit-full-screen { object-fit: contain !important; }
-
-    /* Custom play overlay (used only if a <video> card is added) */
     .play-overlay {
       position: absolute;
       inset: 0;
@@ -1020,52 +888,95 @@
     }
     .video-card:hover .play-btn-circle { transform: scale(1.08); }
 
-    /* Gallery: horizontal track (pinned on desktop, swipe on mobile) */
-    .hgallery { position: relative; margin-top: clamp(1.5rem, 3vw, 2.25rem); }
-    .hgallery-sticky { display: flex; flex-direction: column; justify-content: center; gap: clamp(1rem, 2.4vh, 1.75rem); }
-    .hgallery-head .subsection-label { margin-top: 0; }
-    .hgallery-track {
-      display: flex;
-      gap: clamp(0.75rem, 1.6vw, 1.5rem);
-      padding: 0 var(--pad-x);
-      overflow-x: auto;
-      scroll-snap-type: x mandatory;
-      scroll-padding-inline: var(--pad-x);
-      scrollbar-width: none;
-    }
-    .hgallery-track::-webkit-scrollbar { display: none; }
-    .gallery-card {
+    /* 7 — selected work: header + four compact bands.
+       Left column inside the grid margin, carousel bleeding to the right edge of the screen. */
+    #selected-work { container-type: inline-size; background: var(--bg); }
+    .work-head { padding: var(--section-y) 0 calc(var(--section-y) / 2); }
+    .band {
+      --g: clamp(0.75rem, 1.2vw, 1rem);
+      --per: 1.75;                                     /* large cards: one whole + most of the next */
+      --edge: max(var(--pad-x), calc((100cqw - var(--max)) / 2));
       position: relative;
-      flex: 0 0 84vw;
-      max-width: 1000px;
-      aspect-ratio: 16 / 9;
-      padding: 5px;
-      border: 1px solid var(--rule);
-      background: var(--bg-card);
+      display: grid;
+      grid-template-columns: minmax(300px, 360px) minmax(0, 1fr);   /* wide enough for a one-line title */
+      column-gap: clamp(2rem, 4vw, 3.5rem);
+      padding: clamp(7rem, 12vw, 10.5rem) 0 clamp(7rem, 12vw, 10.5rem) var(--edge);   /* generous space inside each colour band */
+      scroll-margin-top: calc(var(--nav-h) - 1px);
+      background: var(--band-bg);
+      color: var(--ink);
+    }
+    .band-info { display: flex; flex-direction: column; justify-content: space-between; gap: 1.75rem; min-width: 0; }
+    /* The title sits on the grid margin; the number goes above it, or hangs in the gutter on wide screens */
+    .band-top { display: block; }
+    .band-index { display: block; margin-bottom: 0.45rem; font-size: 0.95rem; font-weight: 500; }
+    .band-index span { margin-left: 0.1rem; font-size: 0.72rem; opacity: 0.6; }
+    .band-title {
+      font-family: var(--mono);
+      font-weight: 500;
+      font-size: clamp(1rem, 1.35vw, 1.2rem);
+      line-height: 1.35;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    @media (min-width: 1440px) {
+      .band-top { display: grid; grid-template-columns: 4rem minmax(0, 1fr); align-items: baseline; margin-left: -4rem; }
+      .band-index { margin-bottom: 0; }
+    }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      margin-top: 0.9rem;
+      padding: 0.3rem 0.7rem;
+      border: 1px solid currentColor;
+      border-radius: 999px;
+      font-size: 0.64rem;
+      line-height: 1.2;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .band-desc { max-width: 46ch; margin-bottom: 1.6rem; font-size: 0.88rem; line-height: 1.75; color: var(--ink-mid); }
+
+    .band-gallery { display: flex; flex-direction: column; justify-content: space-between; gap: 1.1rem; min-width: 0; }   /* counter and arrows line up with the CTA */
+    .band-track {
+      position: relative;
+      display: flex;
+      gap: var(--g);
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+      cursor: grab;
+    }
+    .band-track::-webkit-scrollbar { display: none; }
+    .band-track::after { content: ''; flex: 0 0 max(1px, calc(var(--edge) - var(--g))); }   /* the last card can stop on the right margin */
+    .band-track.is-dragging { cursor: grabbing; scroll-snap-type: none; user-select: none; }
+    .band-card {
+      position: relative;
+      flex: 0 0 calc((100% - 2 * var(--g)) / var(--per));
+      aspect-ratio: 16 / 10;
       scroll-snap-align: start;
       cursor: zoom-in;
     }
-    .gallery-card .frame { display: block; width: 100%; height: 100%; overflow: hidden; background: var(--rule-mid); }
-    .gallery-card img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.1s var(--ease); }
-    .gallery-card:hover img { transform: scale(1.035); }
-    .hgallery-foot { display: flex; align-items: center; gap: 1.25rem; font-size: 0.7rem; letter-spacing: 0.06em; color: var(--ink-mid); }
-    .hgallery-bar { position: relative; flex: 1; height: 1px; overflow: hidden; background: var(--rule); }
-    .hgallery-bar i { position: absolute; inset: 0; background: var(--terra); transform: scaleX(0); transform-origin: left; }
-
-    .hgallery.is-pinned .hgallery-sticky {
-      position: sticky;
-      top: 0;
-      height: 100vh;
-      height: 100svh;
-      overflow: hidden;
-      padding-top: var(--nav-h);
+    .band-track.is-dragging .band-card { cursor: grabbing; }
+    .band-card .frame { display: block; width: 100%; height: 100%; overflow: hidden; background: rgba(26,23,21,0.08); }
+    .band-card img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.1s var(--ease); -webkit-user-drag: none; user-select: none; }
+    .band-card:hover img { transform: scale(1.035); }
+    .band-foot { display: flex; align-items: center; gap: 1rem; padding-right: var(--edge); font-size: 0.7rem; letter-spacing: 0.06em; }
+    .band-count { min-width: 4.75rem; font-variant-numeric: tabular-nums; }
+    .band-bar { position: relative; flex: 1; height: 1px; overflow: hidden; background: rgba(26,23,21,0.2); }
+    .band-bar i { position: absolute; inset: 0; background: var(--ink); transform: scaleX(0); transform-origin: left; transition: transform 0.25s linear; }
+    .band-nav { display: flex; gap: 0.4rem; }
+    .band-arrow {
+      display: grid;
+      place-items: center;
+      width: 2.75rem; height: 2.75rem;
+      border: 1px solid rgba(26,23,21,0.6);
+      border-radius: 50%;
+      color: var(--ink);
+      transition: background-color 0.2s, color 0.2s, border-color 0.2s, opacity 0.2s;
     }
-    .hgallery.is-pinned .hgallery-track { width: max-content; overflow: visible; scroll-snap-type: none; will-change: transform; }
-    .hgallery.is-pinned .gallery-card {
-      flex: 0 0 auto;
-      width: min(68vw, calc((100svh - var(--nav-h) - 12rem) * 16 / 9));
-      max-width: none;
-    }
+    .band-arrow:hover:not(:disabled) { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+    .band-arrow:disabled { opacity: 0.35; cursor: default; }
 
     /* ─── HOW IT WORKS ────────────────────────────────── */
     #process { background: var(--bg-warm); padding: var(--section-y) 0; }
@@ -1195,6 +1106,26 @@
 
     /* ─── ABOUT ───────────────────────────────────────── */
     #about { background: var(--bg); padding: var(--section-y) 0; }
+    .chapter-head--logo { grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: clamp(1.5rem, 4vw, 4rem); }
+    .chapter-head--logo .section-title { grid-column: 1; }
+    .about-logo {
+      grid-column: 2;
+      grid-row: 1;
+      position: relative;
+      display: block;
+      height: clamp(4.25rem, 9.2vw, 8.5rem);
+      aspect-ratio: 3872 / 1860;
+    }
+    .about-logo img {
+      position: absolute;
+      left: -10.124%;
+      top: -18.495%;
+      width: 126.059%;
+      height: 138.925%;
+      max-width: none;
+      pointer-events: none;
+      user-select: none;
+    }
     .about-grid {
       display: grid;
       grid-template-columns: minmax(240px, 370px) minmax(0, 1fr);
@@ -1227,11 +1158,37 @@
     .contact-card-line .dot { width: 5px; height: 5px; border-radius: 50%; background: var(--gold); flex-shrink: 0; }
 
     .about-text p { max-width: 62ch; margin-bottom: 1.15rem; font-size: 0.92rem; line-height: 1.85; color: var(--ink-mid); }
+    .about-text p:last-child { margin-bottom: 0; }
     .about-text p strong { color: var(--ink); font-weight: 600; }
-    .about-services { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 2.5rem; }
-    .about-service-item { padding: 1.5rem 1.6rem; }
-    .about-service-label { margin-bottom: 0.4rem; font-size: 0.74rem; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; }
-    .about-service-desc { font-size: 0.8rem; line-height: 1.6; color: var(--ink-mid); }
+
+    /* Three services across the full grid, each with its own colour CTA (no corner marks) */
+    .services {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: clamp(1rem, 2vw, 1.5rem);
+      margin-top: clamp(4rem, 8vw, 6.5rem);
+    }
+    .service { --svc: var(--lavender); display: flex; flex-direction: column; gap: 0.5rem; }
+    .service--terra { --svc: var(--terra); }
+    .service--gold  { --svc: var(--gold); }
+    .service-box {
+      flex: 1;
+      padding: clamp(1.4rem, 2.4vw, 2rem);
+      border: 1px solid var(--svc);
+      border: 1px solid color-mix(in srgb, var(--svc) 82%, var(--ink));
+      background: color-mix(in srgb, var(--svc) 12%, var(--bg));
+    }
+    .service-title {
+      margin-bottom: 0.65rem;
+      font-family: var(--display);
+      font-weight: 400;
+      font-size: clamp(1.2rem, 1.6vw, 1.45rem);
+      line-height: 1.15;
+      text-transform: uppercase;
+    }
+    .service-desc { max-width: 44ch; font-size: 0.86rem; line-height: 1.7; color: var(--ink-mid); }
+    .service .btn { display: flex; width: 100%; }
+    .service .btn-label { flex: 1; }
 
     /* ─── CONTACT SECTION ─────────────────────────────── */
     .contact-section { background: var(--bg-warm); padding: var(--section-y) 0; }
@@ -1275,94 +1232,91 @@
     .contact-accent-bar { display: flex; gap: 0.5rem; align-items: center; margin-top: 1.75rem; }
     .contact-accent-dot { display: block; width: 8px; height: 8px; border-radius: 50%; }
 
-    /* Form */
+    /* Form: boxed fields that read as "type here" at a glance */
     .contact-right { min-width: 0; }
-    .contact-form {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) clamp(120px, 12vw, 160px);
-      column-gap: clamp(1rem, 2vw, 1.5rem);
-    }
-    .cf-fields { grid-column: 1; grid-row: 1; display: flex; flex-direction: column; border-bottom: 1px dotted var(--tech); }
-    .cf-field { position: relative; display: flex; flex-direction: column; padding: 1.1rem 0 1.7rem; border-top: 1px dotted var(--tech); }
+    .contact-form { display: flex; flex-direction: column; gap: 1.6rem; }
+    .cf-intro { font-size: 0.78rem; letter-spacing: 0.02em; color: var(--ink-mid); }
+    .cf-fields { display: flex; flex-direction: column; gap: 1.4rem; }
+    .cf-field { display: flex; flex-direction: column; gap: 0.55rem; }
     .cf-label {
-      position: absolute;
-      top: 1.2rem;
-      right: 0;
       display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      font-size: 0.66rem;
+      align-items: baseline;
+      gap: 0.55rem;
+      font-size: 0.72rem;
+      font-weight: 500;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: var(--ink-mid);
+      color: var(--ink);
       cursor: pointer;
-      transition: color 0.25s;
     }
     .cf-label-num { color: var(--terra); font-weight: 600; }
-    .cf-input-wrap { position: static; }
+    .cf-input-wrap { position: relative; }
     .cf-input {
+      display: block;
       width: 100%;
-      padding: 0 10rem 0 0;
-      background: transparent;
-      border: none;
-      border-radius: 0;
+      padding: 0.95rem 1.1rem;
+      background: var(--bg-card);
+      border: 1px solid rgba(26,23,21,0.6);         /* 4:1 against the section: reads as a field */
+      border-radius: var(--radius);
       outline: none;
       font-family: var(--mono);
       font-size: 0.95rem;
-      line-height: 1.6;
+      line-height: 1.55;
       color: var(--ink);
+      box-shadow: inset 0 1px 2px rgba(26,23,21,0.06);
+      transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
       resize: vertical;
     }
-    .cf-input::placeholder { color: rgba(61,58,54,0.55); }
-    .cf-textarea { min-height: 7.5rem; }
+    .cf-input::placeholder { color: rgba(61,58,54,0.72); }   /* 4.7:1 */
+    .cf-input:hover { border-color: rgba(26,23,21,0.85); }
+    .cf-input:focus { border-color: var(--terra); background: #fff; box-shadow: 0 0 0 3px rgba(163,80,71,0.18); }
+    .cf-textarea { min-height: 9.5rem; }
     .cf-input-line {
       position: absolute;
-      top: -1px; left: 0;
-      width: 100%; height: 2px;
+      left: 1px; right: 1px; bottom: 1px;
+      height: 2px;
       background: var(--terra);
       transform: scaleX(0);
       transform-origin: left;
       transition: transform 0.45s var(--ease);
       pointer-events: none;
     }
-    .cf-input:focus + .cf-input-line,
-    .cf-input:not(:placeholder-shown) + .cf-input-line { transform: scaleX(1); }
-    .cf-field:focus-within .cf-label { color: var(--ink); }
-    .cf-field.invalid .cf-input-line { transform: scaleX(1); }
+    .cf-input:focus + .cf-input-line { transform: scaleX(1); }
+    .cf-error { font-size: 0.75rem; line-height: 1.5; color: var(--terra); }
+    .cf-error:empty { display: none; }
     .cf-field.invalid .cf-label { color: var(--terra); }
+    .cf-field.invalid .cf-input { border-color: var(--terra); background: #fff; }
 
-    .cf-footer { grid-column: 2; grid-row: 1; display: flex; flex-direction: column; gap: 0.8rem; }
+    /* Send button: the same split shape as every CTA, a little taller, under the form */
+    .cf-footer { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; }
     .cf-submit {
-      flex: 1;
-      min-height: 11rem;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 0.8rem;
-      padding: 1rem;
-      background: var(--ink);
-      color: var(--bg);
-      font-size: 0.74rem;
+      display: inline-flex;
+      align-items: stretch;
+      gap: 3px;
+      font-size: 0.78rem;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      text-align: center;
-      transition: background-color 0.3s;
+      line-height: 1.2;
     }
-    .cf-submit:hover { background: var(--terra); }
+    .cf-submit-text,
+    .cf-submit-icon { display: flex; align-items: center; background: var(--ink); color: var(--bg); transition: background-color 0.3s; }
+    .cf-submit-text { padding: 1.35rem 2.15rem; }
+    .cf-submit-icon { justify-content: center; width: 4rem; flex-shrink: 0; }
+    .cf-submit-icon svg { transition: transform 0.35s var(--ease); }
+    .cf-submit:hover .cf-submit-text,
+    .cf-submit:hover .cf-submit-icon { background: var(--terra); }
+    .cf-submit:hover .cf-submit-icon svg { transform: translateX(3px); }
     .cf-submit:active { transform: translateY(1px); }
     .cf-submit:disabled { opacity: 0.55; cursor: not-allowed; }
-    .cf-submit-icon { display: flex; align-items: center; transition: transform 0.35s var(--ease); }
-    .cf-submit:hover .cf-submit-icon { transform: translateX(3px); }
-    .cf-note { font-size: 0.66rem; line-height: 1.5; letter-spacing: 0.04em; text-align: center; color: var(--ink-mid); }
-    .cf-feedback { grid-column: 1 / -1; min-height: 1.4rem; margin-top: 1.1rem; font-size: 0.8rem; letter-spacing: 0.02em; transition: opacity 0.3s; }
-    .cf-feedback.success { color: #5a8a5a; }
+    .cf-note { font-size: 0.7rem; line-height: 1.5; letter-spacing: 0.04em; color: var(--ink-mid); }
+    .cf-feedback { min-height: 1.4rem; font-size: 0.8rem; line-height: 1.5; letter-spacing: 0.02em; }
+    .cf-feedback.success { color: #3e6b3e; }
     .cf-feedback.error   { color: var(--terra); }
 
     /* ─── CTA ─────────────────────────────────────────── */
     #cta {
       position: relative;
-      padding: var(--section-y) 0 calc(var(--section-y) * 0.85);
+      padding: var(--section-y) 0 calc(var(--section-y) / 2);   /* followed by the footer on the same background */
       background: var(--chapter-bg);
       color: var(--bg);
       overflow: hidden;
@@ -1532,6 +1486,8 @@
     /* ─── RESPONSIVE ──────────────────────────────────── */
     @media (max-width: 1100px) {
       .hero-orbit { width: min(56vw, 600px); right: 0; }
+      .band { --per: 1.58; grid-template-columns: minmax(0, 1fr); row-gap: 2rem; }
+      .band-info { gap: 1.25rem; padding-right: var(--edge); }
     }
     /* Portrait tablets: orbit on top, headline at the bottom (as on phones) */
     @media (min-width: 761px) and (max-width: 1100px) and (orientation: portrait) {
@@ -1539,23 +1495,12 @@
       .hero-content { align-self: end; padding-bottom: 3rem; }
     }
     @media (max-width: 900px) {
-      .chapter-head .section-sub { grid-column: 1 / -1; }
       .process-grid { grid-template-columns: minmax(0, 1fr); }
       .about-grid { grid-template-columns: minmax(0, 1fr); }
       .about-photo-wrap { max-width: 340px; }
       .about-contact-card { right: -0.75rem; }
       .contact-inner { grid-template-columns: minmax(0, 1fr); }
       .contact-left { position: static; }
-    }
-    @media (max-width: 899px) {
-      .panel {
-        grid-template-columns: minmax(0, 1fr);
-        grid-template-areas: "top" "media" "bottom";
-        padding-top: 2rem;
-        padding-bottom: 2.5rem;
-      }
-      .panel-top { grid-template-columns: 3.25rem minmax(0, 1fr); }
-      .panel-bottom { align-self: start; padding-left: 0; }
     }
     @media (max-width: 760px) {
       :root { --nav-h: 58px; --strip-h: 3rem; }
@@ -1564,7 +1509,14 @@
       .nav-cta { padding: 0.55rem 0.85rem; }
       .nav-logo { height: 35px; }
 
-      .hero-orbit { top: calc(var(--nav-h) + 0.5rem); right: 50%; width: min(112vw, 560px); transform: translateX(50%); }
+      .hero-orbit {
+        top: calc(var(--nav-h) - 2.5rem);
+        right: 50%;
+        width: min(112vw, 560px, 56vh);
+        width: min(112vw, 560px, 56svh);      /* shorter phones get a smaller orbit */
+        transform: translateX(50%);
+      }
+      .hero-eyebrow { max-width: none; }
       .hero-content { align-self: end; padding-top: calc(var(--nav-h) + 2rem); padding-bottom: 2.6rem; }
       .hero-scroll { display: none; }
       .hero-frame { inset: calc(var(--nav-h) + 1rem) 0.75rem calc(var(--strip-h) + 1rem); }
@@ -1575,30 +1527,33 @@
       .chapter-row { grid-template-columns: auto minmax(0, 1fr); }
       .chapter-eyebrow { grid-column: 2; text-align: left; }
 
-      .cinema-list {
+      .chapter-head--logo { grid-template-columns: minmax(0, 1fr); }
+      .about-logo { grid-column: 1; grid-row: 1; height: 3.6rem; }
+      .chapter-head--logo .section-title { grid-row: 2; }
+      .services { grid-template-columns: minmax(0, 1fr); margin-top: 4rem; }
+
+      .saas-window { padding: 0 6px 6px; border-radius: 14px; }
+      .saas-screen { border-radius: 9px; }
+      .saas-bar { height: 34px; grid-template-columns: 3rem minmax(0, 1fr) 3rem; }
+      .saas-dots i { width: 8px; height: 8px; }
+      .vlist {
         display: flex;
         overflow-x: auto;
         scroll-snap-type: x mandatory;
         scrollbar-width: none;
         margin-inline: calc(var(--pad-x) * -1);
-        padding-inline: var(--pad-x);
+        padding: 2px var(--pad-x) 4px;
         scroll-padding-inline: var(--pad-x);
       }
-      .cinema-list::-webkit-scrollbar { display: none; }
-      .cinema-list li { flex: 0 0 44vw; scroll-snap-align: start; }
-      .saas-facts { grid-template-columns: minmax(0, 1fr); }
-      .saas-window { padding: 0 6px 6px; border-radius: 14px; }
-      .saas-screen { border-radius: 9px; }
-      .saas-bar { height: 34px; grid-template-columns: 3rem minmax(0, 1fr) 3rem; }
-      .saas-dots i { width: 8px; height: 8px; }
-      .about-services { grid-template-columns: minmax(0, 1fr); }
+      .vlist::-webkit-scrollbar { display: none; }
+      .vlist li { flex: 0 0 62vw; scroll-snap-align: start; }
 
-      .contact-form { grid-template-columns: minmax(0, 1fr); }
-      .cf-label { position: static; margin-bottom: 0.55rem; }
-      .cf-input { padding-right: 0; }
-      .cf-footer { grid-column: 1; grid-row: 2; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 1rem; margin-top: 1.5rem; }
-      .cf-submit { flex: 0 0 auto; min-height: 3.4rem; flex-direction: row; padding: 0 1.75rem; }
-      .cf-note { text-align: left; }
+      .band { --per: 1.04; padding-top: 6rem; padding-bottom: 6rem; }
+      .band-foot { gap: 0.75rem; }
+
+      .cf-footer { flex-direction: column; align-items: stretch; gap: 0.85rem; }
+      .cf-submit { width: 100%; }
+      .cf-submit-text { flex: 1; }
 
       #cta { padding-bottom: 62vw; }
       .cta-map {
@@ -1606,6 +1561,12 @@
         mask-image: linear-gradient(180deg, transparent 45%, #000 80%);
       }
       .footer-inner { flex-direction: column; align-items: flex-start; }
+
+      /* Larger touch areas for the small text links */
+      .lang-btn { padding: 0.7rem 0.3rem; }
+      .footer-links { flex-wrap: wrap; gap: 0 1.75rem; }
+      .footer-links a { display: inline-block; padding: 0.8rem 0; }
+      .cta-contact-value { display: inline-block; padding: 0.5rem 0; }
 
       .carousel-content { padding: 4.5rem 1rem 6.5rem; }
       .carousel-btn { top: auto; bottom: 1.5rem; transform: none; }
@@ -1703,20 +1664,19 @@
     </div>
 
     <div class="hero-content">
-      <h1 class="hero-h1" data-it="Il tuo prodotto,<br><span class='line-accent'>impossibile</span><br><span class='word-terra'>da</span>&nbsp;<span class='word-gold'>ignorare.</span>">
-        Your product,<br>
-        <span class="line-accent">impossible</span><br>
-        <span class="word-terra">to</span>&nbsp;<span class="word-gold">ignore.</span>
+      <h1 class="hero-h1" data-it="Il tuo brand,<br>in movimento.<br>Fatto per vendere.">
+        Your brand,<br>
+        in motion.<br>
+        Made to sell.
       </h1>
 
-      <p class="hero-eyebrow" data-it="Visual 3D per Ecommerce &amp; Brand">3D Visuals for Ecommerce &amp; Brands</p>
+      <p class="hero-eyebrow" data-it="Video motion, render e animazioni 3D per ecommerce e brand ambiziosi: visual che catturano l'attenzione in un secondo e la trasformano in vendite.">Motion video, 3D renders and animations for ecommerce and ambitious brands: visuals that grab attention in a second and turn it into sales.</p>
 
       <div class="hero-btns">
-        <a href="#portfolio" class="btn btn-light">
-          <span class="btn-label" data-it="Guarda i Lavori">See the Work</span>
+        <a href="#contact" class="btn btn-outline">
+          <span class="btn-label" data-it="Invia un Messaggio">Send a Message</span>
           <span class="btn-arrow" aria-hidden="true"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
         </a>
-        <a href="#contact" class="btn-ghost"><span data-it="Invia un Messaggio">Send a Message</span></a>
       </div>
     </div>
 
@@ -1766,329 +1726,105 @@
     </div>
   </section>
 
-  <!-- ░░ WORK: chapters 01, 02 + SaaS spotlight + chapter 03 ░░ -->
-  <section id="portfolio" data-theme="light">
-
-    <!-- CHAPTER 01 — screening room: one screen, a strip to switch clips -->
-    <div class="cinema" data-theme="dark">
-      <div class="container">
-        <header class="chapter">
-          <div class="xline" aria-hidden="true"></div>
-          <div class="chapter-row">
-            <span class="chapter-num">01</span>
-            <span class="chapter-label" data-it="<strong>Animazione</strong>&amp; Video CGI">
-              <strong>Animation</strong>
-              &amp; CGI Video
-            </span>
-            <span class="chapter-eyebrow" data-it="Contenuti Animati">Motion Content</span>
-          </div>
-          <div class="chapter-head">
-            <h2 class="section-title fill" data-it="Diamo vita<br>ai prodotti.">Bringing products<br>to life.</h2>
-            <p class="section-sub" data-it="Animazioni dinamiche e contenuti video di alta qualità progettati per fermare lo scroll e catturare il tuo pubblico.">Dynamic animations and high-quality video content designed to stop the scroll and captivate your audience.</p>
-          </div>
-        </header>
-
-        <!-- VIDEOS (6) -->
-        <div class="subsection-label">
-          <span data-it="Video">Videos</span> <span data-it="06 clip">06 clips</span>
-        </div>
-        <div class="cinema-player reveal">
-          <div class="cinema-screen">
-            <iframe id="cinemaFrame" src="https://www.youtube.com/embed/KAX9nkLTZ1w?si=Y2lgfLtIzUD-VVj0&autoplay=0&rel=0&showinfo=0" title="Video Product Animation CGI" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe>
-          </div>
-          <ul class="cinema-list" role="list" aria-label="Choose a video">
-            <li><button type="button" class="cinema-item is-active" aria-pressed="true" aria-label="Video Product Animation CGI" data-title="Video Product Animation CGI" data-src="https://www.youtube.com/embed/KAX9nkLTZ1w?si=Y2lgfLtIzUD-VVj0&autoplay=0&rel=0&showinfo=0">
-              <img src="https://i.ytimg.com/vi/KAX9nkLTZ1w/hqdefault.jpg" alt="" loading="lazy">
-              <span class="cinema-num">01</span>
-            </button></li>
-            <li><button type="button" class="cinema-item" aria-pressed="false" aria-label="Video Roku Gin" data-title="Video Roku Gin" data-src="https://www.youtube.com/embed/bX6L0OroREA?si=jKL91zl8DklnWeN3&autoplay=0&rel=0&showinfo=0">
-              <img src="https://i.ytimg.com/vi/bX6L0OroREA/hqdefault.jpg" alt="" loading="lazy">
-              <span class="cinema-num">02</span>
-            </button></li>
-            <li><button type="button" class="cinema-item" aria-pressed="false" aria-label="Video Gemini" data-title="Video Gemini" data-src="https://www.youtube.com/embed/I4mRY-RAL6k?autoplay=0&rel=0&showinfo=0">
-              <img src="https://i.ytimg.com/vi/I4mRY-RAL6k/hqdefault.jpg" alt="" loading="lazy">
-              <span class="cinema-num">03</span>
-            </button></li>
-            <li><button type="button" class="cinema-item" aria-pressed="false" aria-label="Video Mataroa" data-title="Video Mataroa" data-src="https://www.youtube.com/embed/tvamWiI2yIY?autoplay=0&rel=0&showinfo=0">
-              <img src="https://i.ytimg.com/vi/tvamWiI2yIY/hqdefault.jpg" alt="" loading="lazy">
-              <span class="cinema-num">04</span>
-            </button></li>
-            <li><button type="button" class="cinema-item" aria-pressed="false" aria-label="Video ONE" data-title="Video ONE" data-src="https://www.youtube.com/embed/mLQyU-ZjfcA?autoplay=0&rel=0&showinfo=0">
-              <img src="https://i.ytimg.com/vi/mLQyU-ZjfcA/hqdefault.jpg" alt="" loading="lazy">
-              <span class="cinema-num">05</span>
-            </button></li>
-            <li><button type="button" class="cinema-item" aria-pressed="false" aria-label="Video ICON" data-title="Video ICON" data-src="https://www.youtube.com/embed/C9_hakViik8?autoplay=0&rel=0&showinfo=0">
-              <img src="https://i.ytimg.com/vi/C9_hakViik8/hqdefault.jpg" alt="" loading="lazy">
-              <span class="cinema-num">06</span>
-            </button></li>
-          </ul>
-        </div>
-      </div>
-    </div>
-
-    <!-- CHAPTER 02 -->
-    <div class="container portfolio-start">
+  <!-- ░░ ABOUT (chapter 01) ░░ -->
+  <section id="about" data-theme="light">
+    <div class="container">
       <header class="chapter">
         <div class="xline" aria-hidden="true"></div>
         <div class="chapter-row">
-          <span class="chapter-num">02</span>
-          <span class="chapter-label" data-it="<strong>Visualizzazione</strong>Prodotto">
-            <strong>Product</strong>
-            Visualization
+          <span class="chapter-num">01</span>
+          <span class="chapter-label" data-it="<strong>Riguardo</strong>lo Studio">
+            <strong>About</strong>
+            the Studio
           </span>
-          <span class="chapter-eyebrow" data-it="Portfolio">Portfolio</span>
+          <span class="chapter-eyebrow" data-it="La persona dietro ai render">The Person Behind the Renders</span>
         </div>
-        <div class="chapter-head">
-          <h2 class="section-title fill" data-it="Il lavoro<br>parla da solo.">The work<br>speaks for itself.</h2>
-          <p class="section-sub" data-it="Ogni pixel renderizzato con uno scopo. Ogni angolazione scelta per vendere.">Every pixel rendered with purpose. Every angle chosen to sell.</p>
+        <div class="chapter-head chapter-head--logo">
+          <h2 class="section-title fill" data-it="Costruito per brand<br>che vogliono vincere.">Built for brands<br>that want to win.</h2>
+          <span class="about-logo">
+            <img src="Assets/Graphics/LOGO%20SIDE%20POSITIVO.png" alt="Side 3D Studio logo" loading="lazy" decoding="async" />
+          </span>
         </div>
       </header>
 
-      <!-- PRODUCT IMAGES (6) -->
-      <div class="subsection-label">
-        <span data-it="Render di Prodotto">Product Renders</span> <span data-it="06 immagini">06 images</span>
-      </div>
-    </div>
+      <div class="about-grid">
 
-    <div class="stack">
+        <!-- Photo -->
+        <div class="about-photo-wrap reveal">
+          <div class="about-photo-frame">
+            <img src="Assets/Chi%20sono.webp" alt="Lorenzo Cordioli" loading="lazy">
+          </div>
+          <div class="about-contact-card">
+            <div class="contact-card-name">Lorenzo Cordioli</div>
+            <div class="contact-card-line">
+              <span class="dot"></span>
+              lorenzocordioli02@gmail.com
+            </div>
+            <div class="contact-card-line">
+              <span class="dot"></span>
+              +39 373 77 53 117
+            </div>
+          </div>
+        </div>
 
-      <article class="panel" data-theme="light">
-        <div class="panel-top">
-          <span class="panel-index">01<span>/06</span></span>
-          <div>
-            <h3 class="panel-title" data-it="RENDER PREMIUM">PREMIUM RENDER</h3>
-            <div class="panel-tags"><span class="chip" data-gallery-count="bottleImages">09 images</span></div>
-          </div>
+        <!-- Text -->
+        <div class="about-text reveal reveal-delay-1">
+          <p data-it="<strong>Il tuo prodotto merita visual migliori.</strong> La maggior parte dei brand ecommerce perde vendite perché le foto dei loro prodotti sembrano economiche o generiche. Io risolvo questo problema con il 3D — niente campioni fisici, niente studio fotografico, nessuna attesa di settimane.">
+            <strong>Your product deserves better visuals.</strong> Most ecommerce brands lose sales because their product photos look cheap or generic. I fix that with 3D — no samples, no studio, no waiting weeks.
+          </p>
+          <p data-it="Sono Lorenzo, un artista 3D specializzato in visualizzazione di prodotto, animazione e video AI per brand ecommerce. Il mio obiettivo è semplice: far sembrare il tuo prodotto <strong>così bello che i clienti si fidano prima ancora di cliccare.</strong>">
+            I'm Lorenzo, a 3D artist specialising in product visualisation, animation, and AI video for ecommerce brands. My goal is simple: make your product look <strong>so good that customers trust it before they click.</strong>
+          </p>
+          <p data-it="Consegne rapide. Revisioni finché non è esattamente perfetto. E visual che corrispondono a ciò che il tuo cliente <em>prova</em> quando acquista.">
+            Fast turnaround. Revisions until it's exactly right. And visuals that match what your customer <em>feels</em> when they buy.
+          </p>
         </div>
-        <div class="panel-media" onclick="openCarousel(bottleImages)">
-          <div class="panel-frame">
-            <img src="Assets/3d%20Render/ROKU_Gin/ROKU%20COMP1.webp" alt="PREMIUM RENDER" loading="lazy">
-          </div>
-        </div>
-        <div class="panel-bottom">
-          <p class="panel-desc" data-it="Render premium di bottiglie di gin e liquori con un'elegante illuminazione da studio e cura dei riflessi. Visualizzazione 3D professionale per brand del settore beverage.">Premium gin and liquor bottles with elegant studio lighting and reflections. Professional 3D product visualization for beverage brands.</p>
-          <button type="button" class="btn" onclick="openCarousel(bottleImages)">
-            <span class="btn-label" data-it="Vedi galleria">View gallery</span>
-            <span class="btn-arrow" aria-hidden="true"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-          </button>
-        </div>
-      </article>
 
-      <article class="panel" data-theme="light">
-        <div class="panel-top">
-          <span class="panel-index">02<span>/06</span></span>
-          <div>
-            <h3 class="panel-title">Astronave Project</h3>
-            <div class="panel-tags"><span class="chip" data-gallery-count="astronaveImages">07 images</span></div>
-          </div>
-        </div>
-        <div class="panel-media" onclick="openCarousel(astronaveImages)">
-          <div class="panel-frame">
-            <img src="Assets/3d%20Render/Astronave/Composizione%20Scena%20Ambientata.webp" alt="Astronave Project" loading="lazy">
-          </div>
-        </div>
-        <div class="panel-bottom">
-          <p class="panel-desc">Full CGI environment with spacecraft in detailed sci-fi setting. Complete 3D modeling, texturing and rendering from concept to final composition.</p>
-          <button type="button" class="btn" onclick="openCarousel(astronaveImages)">
-            <span class="btn-label" data-it="Vedi galleria">View gallery</span>
-            <span class="btn-arrow" aria-hidden="true"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-          </button>
-        </div>
-      </article>
-
-      <article class="panel" data-theme="light">
-        <div class="panel-top">
-          <span class="panel-index">03<span>/06</span></span>
-          <div>
-            <h3 class="panel-title" data-it="Brochure Oerre e Beffort">Oerre &amp; Beffort Brochures</h3>
-            <div class="panel-tags"><span class="chip" data-gallery-count="fancoilImages">12 images</span></div>
-          </div>
-        </div>
-        <div class="panel-media" onclick="openCarousel(fancoilImages)">
-          <div class="panel-frame">
-            <img src="Assets/3d%20Render/Fancoil/Copertina-Brucure-ONE.webp" alt="Brochure Oerre e Beffort" loading="lazy">
-          </div>
-        </div>
-        <div class="panel-bottom">
-          <p class="panel-desc" data-it="Progettazione grafica e impaginazione di brochure aziendali per Oerre e Beffort. Layout professionali per presentazioni di prodotto.">Graphic design and layout of corporate brochures for Oerre and Beffort. Professional layouts for product presentations.</p>
-          <button type="button" class="btn" onclick="openCarousel(fancoilImages)">
-            <span class="btn-label" data-it="Vedi galleria">View gallery</span>
-            <span class="btn-arrow" aria-hidden="true"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-          </button>
-        </div>
-      </article>
-
-      <article class="panel" data-theme="light">
-        <div class="panel-top">
-          <span class="panel-index">04<span>/06</span></span>
-          <div>
-            <h3 class="panel-title" data-it="Web Design & Sviluppo">Web Design &amp; Development</h3>
-            <div class="panel-tags"><span class="chip" data-gallery-count="websiteImages">05 images</span></div>
-          </div>
-        </div>
-        <div class="panel-media" onclick="openCarousel(websiteImages)">
-          <div class="panel-frame">
-            <img src="Assets/Graphics/Website%20Mockup/Mockup%20Sito%20Web%20Beffort.webp" alt="Web Design &amp; Development" loading="lazy">
-          </div>
-        </div>
-        <div class="panel-bottom">
-          <p class="panel-desc" data-it="Progettazione e sviluppo di siti web moderni, responsive e orientati alla conversione. Creazione di interfacce utente intuitive per valorizzare la presenza digitale.">Modern, responsive, and conversion-oriented website design and development. Creation of intuitive user interfaces to enhance digital presence.</p>
-          <button type="button" class="btn" onclick="openCarousel(websiteImages)">
-            <span class="btn-label" data-it="Vedi galleria">View gallery</span>
-            <span class="btn-arrow" aria-hidden="true"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-          </button>
-        </div>
-      </article>
-
-      <article class="panel" data-theme="dark">
-        <div class="panel-top">
-          <span class="panel-index">05<span>/06</span></span>
-          <div>
-            <h3 class="panel-title" data-it="Sistemi VMC">VMC System</h3>
-            <div class="panel-tags"><span class="chip" data-gallery-count="geminiImages">08 images</span></div>
-          </div>
-        </div>
-        <div class="panel-media" onclick="openCarousel(geminiImages)">
-          <div class="panel-frame">
-            <img src="Assets/3d%20Render/UFO/Ufo-50_Ambient.webp" alt="VMC System" loading="lazy">
-          </div>
-        </div>
-        <div class="panel-bottom">
-          <p class="panel-desc" data-it="Creazione di immagini ambientate per i prodotti. Visualizzazione tecnica completa con esplosi e integrazione negli ambienti.">Creation of environmental images for products. Complete technical visualization with exploded views and room integration.</p>
-          <button type="button" class="btn" onclick="openCarousel(geminiImages)">
-            <span class="btn-label" data-it="Vedi galleria">View gallery</span>
-            <span class="btn-arrow" aria-hidden="true"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-          </button>
-        </div>
-      </article>
-
-      <article class="panel" data-theme="dark">
-        <div class="panel-top">
-          <span class="panel-index">06<span>/06</span></span>
-          <div>
-            <h3 class="panel-title">Branding &amp; Mockups</h3>
-            <div class="panel-tags"><span class="chip" data-gallery-count="mockupImages">03 images</span></div>
-          </div>
-        </div>
-        <div class="panel-media" onclick="openCarousel(mockupImages)">
-          <div class="panel-frame">
-            <img src="Assets/Graphics/Mockup%20e%20Immagini%20coordinate/Immagine%20Coordinata%20Accessibilit%C3%A0%20Online.webp" alt="Coordinated Branding" loading="lazy">
-          </div>
-        </div>
-        <div class="panel-bottom">
-          <p class="panel-desc">Complete brand identity system featuring custom logo design, coordinated imagery, and professional product mockups for cohesive visual presence.</p>
-          <button type="button" class="btn" onclick="openCarousel(mockupImages)">
-            <span class="btn-label" data-it="Vedi galleria">View gallery</span>
-            <span class="btn-arrow" aria-hidden="true"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-          </button>
-        </div>
-      </article>
-
-    </div>
-
-    <!-- SAAS CONTENT — 2D &amp; 3D motion (spotlight with its own style) -->
-    <div class="saas" id="saas" data-theme="light">
-      <div class="saas-glow" aria-hidden="true"><span class="g1"></span><span class="g2"></span><span class="g3"></span></div>
-
-      <div class="saas-head">
-        <span class="saas-badge"><i aria-hidden="true"></i><span data-it="Contenuti SaaS · Motion 2D e 3D">SaaS Content · 2D &amp; 3D Motion</span></span>
-        <h2 class="saas-title" data-it="Motion che<br>converte.">Motion that<br>converts.</h2>
-        <p class="saas-lead" data-it="Video di presentazione dell'app Evernote, realizzato come esercizio assegnato da Bending Spoons. Motion 2D e 3D pensato per coinvolgere l'utente e convincerlo a fare l'upgrade del piano.">Presentation video for the Evernote app, created as an exercise assigned by Bending Spoons. 2D and 3D motion designed to engage users and convince them to upgrade their plan.</p>
       </div>
 
-      <div class="saas-stage">
-        <div class="saas-window">
-          <div class="saas-bar">
-            <span class="saas-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-            <span class="saas-bar-title">Evernote · <span data-it="Video di presentazione">Presentation video</span></span>
-            <span aria-hidden="true"></span>
+      <!-- Three services: full grid width, each with its own colour CTA -->
+      <div class="services">
+        <article class="service reveal">
+          <div class="service-box">
+            <h3 class="service-title" id="svc-motion" data-it="Motion Visual &amp; Video">Motion Visual &amp; Video</h3>
+            <p class="service-desc" data-it="Motion graphic e video per ads, social e lanci di prodotto: motion 2D e 3D pensato per catturare l'attenzione e convertire.">Motion graphics and video for ads, social media and product launches: 2D and 3D motion designed to grab attention and convert.</p>
           </div>
-          <div class="saas-screen">
-            <iframe src="https://www.youtube.com/embed/c-K-4gZdBmM?autoplay=0&rel=0&showinfo=0" title="Evernote — presentation video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+          <a href="#brand-motion" class="btn btn-lav" aria-describedby="svc-motion">
+            <span class="btn-label" data-it="Guarda i Lavori">See the Work</span>
+            <span class="btn-arrow" aria-hidden="true"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </a>
+        </article>
+        <article class="service service--terra reveal reveal-delay-1">
+          <div class="service-box">
+            <h3 class="service-title" id="svc-3d" data-it="Render &amp; Animazione 3D">3D Render &amp; Animation</h3>
+            <p class="service-desc" data-it="Render fotorealistici, rotazioni a 360° e animazioni in esploso per ecommerce e prodotti tecnici, senza set fotografici.">Photorealistic renders, 360° spins and exploded-view animations for ecommerce and technical products, with no photo shoot needed.</p>
           </div>
-        </div>
-
-        <ul class="saas-facts" role="list">
-          <li class="saas-fact f1">
-            <span class="saas-fact-icon i-terra" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M9 10h6M9 14h4"/></svg></span>
-            <span class="saas-fact-label">App</span>
-            <span class="saas-fact-value">Evernote</span>
-          </li>
-          <li class="saas-fact f2">
-            <span class="saas-fact-icon i-gold" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></svg></span>
-            <span class="saas-fact-label" data-it="Contesto">Context</span>
-            <span class="saas-fact-value" data-it="Esercizio di Bending Spoons">Exercise by Bending Spoons</span>
-          </li>
-          <li class="saas-fact f3">
-            <span class="saas-fact-icon i-ink" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 16V8M8.8 11.2 12 8l3.2 3.2"/></svg></span>
-            <span class="saas-fact-label" data-it="Obiettivo">Goal</span>
-            <span class="saas-fact-value" data-it="Coinvolgimento → upgrade del piano">Engagement → plan upgrade</span>
-          </li>
-          <li class="saas-fact f4">
-            <span class="saas-fact-icon i-lav" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5l7.5 4.2v8.6L12 20.5l-7.5-4.2V7.7z"/><path d="M4.5 7.7 12 12l7.5-4.3M12 12v8.5"/></svg></span>
-            <span class="saas-fact-label" data-it="Formato">Format</span>
-            <span class="saas-fact-value" data-it="Motion 2D e 3D">2D &amp; 3D motion</span>
-          </li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="container">
-      <!-- CHAPTER 03 -->
-      <header class="chapter chapter--spaced">
-        <div class="xline" aria-hidden="true"></div>
-        <div class="chapter-row">
-          <span class="chapter-num">03</span>
-          <span class="chapter-label" data-it="<strong>Progetti</strong>CGI Completi">
-            <strong>Full CGI</strong>
-            Project
-          </span>
-          <span class="chapter-eyebrow" data-it="Ambienti">Environments</span>
-        </div>
-        <div class="chapter-head">
-          <h2 class="section-title fill" data-it="Mondi creati<br>da zero.">Worlds built<br>from scratch.</h2>
-          <p class="section-sub" data-it="Ambienti completi, architetture, compositing e risorse pronte per l'utilizzo, a partire dai concept, progettate interamente in 3D.">Complete environments, architectures, compositing, and Game ready assets, starting from concepts, designed entirely in 3D </p>
-        </div>
-      </header>
-    </div>
-
-    <!-- GALLERY (4 images) — scrolls sideways; click opens the lightbox -->
-    <div class="hgallery" id="hgallery">
-      <div class="hgallery-sticky">
-        <div class="container hgallery-head">
-          <div class="subsection-label">
-            <span data-it="Galleria">Gallery</span> <span data-it="04 immagini">04 images</span>
+          <a href="#technical-animation" class="btn btn-terra" aria-describedby="svc-3d">
+            <span class="btn-label" data-it="Guarda i Lavori">See the Work</span>
+            <span class="btn-arrow" aria-hidden="true"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </a>
+        </article>
+        <article class="service service--gold reveal reveal-delay-2">
+          <div class="service-box">
+            <h3 class="service-title" id="svc-brand" data-it="Branding &amp; Comunicazione">Branding &amp; Communication</h3>
+            <p class="service-desc" data-it="Identità di brand, cataloghi, brochure e siti web: una comunicazione coerente online e offline che genera fiducia.">Brand identity, catalogues, brochures and websites: consistent online and offline communication that builds trust.</p>
           </div>
-        </div>
-        <div class="hgallery-track">
-          <button type="button" class="gallery-card" onclick="openCarousel(galleryImages, 0)">
-            <span class="frame"><img src="Assets/3d%20Render/Astronave/Composizione%20Scena%20Ambientata.webp" alt="Astronave Render" loading="lazy"></span>
-          </button>
-          <button type="button" class="gallery-card" onclick="openCarousel(galleryImages, 1)">
-            <span class="frame"><img src="Assets/3d%20Render/Templio/JAPAN-TEMPLE.webp" alt="Japan Temple" loading="lazy"></span>
-          </button>
-          <button type="button" class="gallery-card" onclick="openCarousel(galleryImages, 2)">
-            <span class="frame"><img src="Assets/3d%20Render/Corridoio%20Combattimento/Sfondo-corridio_15.webp" alt="Corridoio" loading="lazy"></span>
-          </button>
-          <button type="button" class="gallery-card" onclick="openCarousel(galleryImages, 3)">
-            <span class="frame"><img src="Assets/3d%20Render/Scene%20Ambienti%20Vari/render-casa-def-senza-errori-def.webp" alt="Render Casa" loading="lazy"></span>
-          </button>
-        </div>
-        <div class="container hgallery-foot" aria-hidden="true">
-          <span class="hgallery-count">01 / 04</span>
-          <span class="hgallery-bar"><i></i></span>
-        </div>
+          <a href="#work-branding" class="btn btn-gold" aria-describedby="svc-brand">
+            <span class="btn-label" data-it="Guarda i Lavori">See the Work</span>
+            <span class="btn-arrow" aria-hidden="true"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </a>
+        </article>
       </div>
     </div>
   </section>
 
-  <!-- ░░ HOW IT WORKS (chapter 04) ░░ -->
+  <!-- ░░ HOW IT WORKS (chapter 02) ░░ -->
   <section id="process" data-theme="light">
     <div class="container">
       <header class="chapter">
         <div class="xline" aria-hidden="true"></div>
         <div class="chapter-row">
-          <span class="chapter-num">04</span>
+          <span class="chapter-num">02</span>
           <span class="chapter-label" data-it="<strong>Come</strong>Funziona">
             <strong>How It</strong>
             Works
@@ -2222,79 +1958,319 @@
     </div>
   </section>
 
-  <!-- ░░ ABOUT (chapter 05) ░░ -->
-  <section id="about" data-theme="light">
-    <div class="container">
-      <header class="chapter">
-        <div class="xline" aria-hidden="true"></div>
-        <div class="chapter-row">
-          <span class="chapter-num">05</span>
-          <span class="chapter-label" data-it="<strong>Riguardo</strong>lo Studio">
-            <strong>About</strong>
-            the Studio
-          </span>
-          <span class="chapter-eyebrow" data-it="La persona dietro ai render">The Person Behind the Renders</span>
-        </div>
-        <div class="chapter-head">
-          <h2 class="section-title fill" data-it="Costruito per brand<br>che vogliono vincere.">Built for brands<br>that want to win.</h2>
-        </div>
-      </header>
+  <!-- ░░ WORK: sections 5 · 6 · 7 ░░ -->
+  <div id="portfolio" class="work">
 
-      <div class="about-grid">
-
-        <!-- Photo -->
-        <div class="about-photo-wrap reveal">
-          <div class="about-photo-frame">
-            <img src="Assets/Chi%20sono.webp" alt="Lorenzo Cordioli" loading="lazy">
+    <!-- ░░ 5 · TECHNICAL 3D & VMC ANIMATION (chapter 03) ░░ -->
+    <section id="technical-animation" class="showcase showcase--dark" data-theme="dark">
+      <div class="showcase-glow" aria-hidden="true"><span class="g1"></span><span class="g2"></span><span class="g3"></span></div>
+      <div class="container">
+        <header class="chapter">
+          <div class="xline" aria-hidden="true"></div>
+          <div class="chapter-row">
+            <span class="chapter-num">03</span>
+            <span class="chapter-label" data-it="<strong>Animazione</strong>Prodotto">
+              <strong>Product</strong>
+              Animation
+            </span>
+            <span class="chapter-eyebrow" data-it="Tecnica &amp; VMC">Technical &amp; VMC</span>
           </div>
-          <div class="about-contact-card">
-            <div class="contact-card-name">Lorenzo Cordioli</div>
-            <div class="contact-card-line">
-              <span class="dot"></span>
-              lorenzocordioli02@gmail.com
-            </div>
-            <div class="contact-card-line">
-              <span class="dot"></span>
-              +39 373 77 53 117
-            </div>
+          <div class="chapter-head">
+            <h2 class="section-title fill" data-it="Animazione 3D<br>tecnica e VMC.">Technical 3D &amp;<br>VMC animation.</h2>
+            <p class="section-sub" data-it="Visualizzazione 3D fotorealistica di prodotto e animazioni CGI in esploso per sistemi VMC e prodotti tecnici: pensate per mostrare l'ingegneria più complessa e fermare lo scroll.">Photorealistic 3D product visualization and exploded-view CGI animations for VMC systems and technical products—built to showcase complex engineering and stop the scroll.</p>
           </div>
+        </header>
+
+        <!-- VIDEOS (4) -->
+        <div class="subsection-label">
+          <span data-it="Video">Videos</span> <span data-it="04 clip">04 clips</span>
         </div>
-
-        <!-- Text -->
-        <div class="about-text reveal reveal-delay-1">
-          <p data-it="<strong>Il tuo prodotto merita visual migliori.</strong> La maggior parte dei brand ecommerce perde vendite perché le foto dei loro prodotti sembrano economiche o generiche. Io risolvo questo problema con il 3D — niente campioni fisici, niente studio fotografico, nessuna attesa di settimane.">
-            <strong>Your product deserves better visuals.</strong> Most ecommerce brands lose sales because their product photos look cheap or generic. I fix that with 3D — no samples, no studio, no waiting weeks.
-          </p>
-          <p data-it="Sono Lorenzo, un artista 3D specializzato in visualizzazione di prodotto, animazione e video AI per brand ecommerce. Il mio obiettivo è semplice: far sembrare il tuo prodotto <strong>così bello che i clienti si fidano prima ancora di cliccare.</strong>">
-            I'm Lorenzo, a 3D artist specialising in product visualisation, animation, and AI video for ecommerce brands. My goal is simple: make your product look <strong>so good that customers trust it before they click.</strong>
-          </p>
-          <p data-it="Consegne rapide. Revisioni finché non è esattamente perfetto. E visual che corrispondono a ciò che il tuo cliente <em>prova</em> quando acquista.">
-            Fast turnaround. Revisions until it's exactly right. And visuals that match what your customer <em>feels</em> when they buy.
-          </p>
-
-          <div class="about-services xgrid">
-            <div class="about-service-item">
-              <div class="about-service-label" data-it="Visualizzazione Prodotto">Product Visualization</div>
-              <div class="about-service-desc" data-it="Render statici per pagine prodotto, ads &amp; cataloghi.">Still renders for product pages, ads &amp; catalogues.</div>
-            </div>
-            <div class="about-service-item">
-              <div class="about-service-label" data-it="Animazione Prodotto">Product Animation</div>
-              <div class="about-service-desc" data-it="Rotazioni a 360°, animazioni hero &amp; video di reveal.">360° spins, hero animations &amp; reveal videos.</div>
-            </div>
-            <div class="about-service-item">
-              <div class="about-service-label" data-it="Video AI">AI Video</div>
-              <div class="about-service-desc" data-it="Contenuti video generati con AI per social &amp; paid ads.">AI-generated video content for social &amp; paid ads.</div>
-            </div>
-            <div class="about-service-item">
-              <div class="about-service-label" data-it="Creatività Ecommerce">Ecommerce Creative</div>
-              <div class="about-service-desc" data-it="Pacchetti creativi completi per brand DTC.">Full creative packages for DTC brands.</div>
+        <div class="vplayer" data-player>
+          <div class="saas-stage">
+            <div class="saas-window">
+              <div class="saas-bar">
+                <span class="saas-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="saas-bar-title" data-player-title>CGI Video Animation Product</span>
+                <span aria-hidden="true"></span>
+              </div>
+              <div class="saas-screen">
+                <iframe data-player-frame src="https://www.youtube.com/embed/KAX9nkLTZ1w?si=Y2lgfLtIzUD-VVj0&autoplay=0&rel=0&showinfo=0" title="CGI Video Animation Product" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe>
+              </div>
             </div>
           </div>
+          <ul class="vlist" role="list" aria-label="Choose a video" style="--n:4">
+            <li><button type="button" class="vitem is-active" aria-pressed="true" data-title="CGI Video Animation Product" data-src="https://www.youtube.com/embed/KAX9nkLTZ1w?si=Y2lgfLtIzUD-VVj0&autoplay=0&rel=0&showinfo=0">
+              <img src="https://i.ytimg.com/vi/KAX9nkLTZ1w/hqdefault.jpg" alt="" loading="lazy" decoding="async">
+              <span class="vitem-label"><span class="vitem-num">01</span>CGI Video Animation Product</span>
+            </button></li>
+            <li><button type="button" class="vitem" aria-pressed="false" data-title="Gemini Oerre" data-src="https://www.youtube.com/embed/I4mRY-RAL6k?autoplay=0&rel=0&showinfo=0">
+              <img src="https://i.ytimg.com/vi/I4mRY-RAL6k/hqdefault.jpg" alt="" loading="lazy" decoding="async">
+              <span class="vitem-label"><span class="vitem-num">02</span>Gemini Oerre</span>
+            </button></li>
+            <li><button type="button" class="vitem" aria-pressed="false" data-title="ONE M Oerre" data-src="https://www.youtube.com/embed/mLQyU-ZjfcA?autoplay=0&rel=0&showinfo=0">
+              <img src="https://i.ytimg.com/vi/mLQyU-ZjfcA/hqdefault.jpg" alt="" loading="lazy" decoding="async">
+              <span class="vitem-label"><span class="vitem-num">03</span>ONE M Oerre</span>
+            </button></li>
+            <li><button type="button" class="vitem" aria-pressed="false" data-title="ICON U" data-src="https://www.youtube.com/embed/C9_hakViik8?autoplay=0&rel=0&showinfo=0">
+              <img src="https://i.ytimg.com/vi/C9_hakViik8/hqdefault.jpg" alt="" loading="lazy" decoding="async">
+              <span class="vitem-label"><span class="vitem-num">04</span>ICON U</span>
+            </button></li>
+          </ul>
         </div>
-
       </div>
-    </div>
-  </section>
+    </section>
+
+    <!-- ░░ 6 · CREATIVE CGI & BRAND MOTION (chapter 04) ░░ -->
+    <section id="brand-motion" class="showcase showcase--lav" data-theme="light">
+      <div class="showcase-glow" aria-hidden="true"><span class="g1"></span><span class="g2"></span><span class="g3"></span></div>
+      <div class="container">
+        <header class="chapter">
+          <div class="xline" aria-hidden="true"></div>
+          <div class="chapter-row">
+            <span class="chapter-num">04</span>
+            <span class="chapter-label" data-it="<strong>Motion</strong>per Brand">
+              <strong>Brand</strong>
+              Motion
+            </span>
+            <span class="chapter-eyebrow" data-it="Contenuti Animati">Motion Content</span>
+          </div>
+          <div class="chapter-head">
+            <h2 class="section-title fill" data-it="CGI creativa<br>e brand motion.">Creative CGI &amp;<br>brand motion.</h2>
+            <p class="section-sub" data-it="Spot 3D di prodotto fuori dagli schemi, billboard 3D anamorfici e motion graphic per SaaS: storytelling visivo emozionale e d'impatto per brand fisici e digitali.">Out-of-the-box 3D product commercials, anamorphic 3D billboards, and SaaS motion graphics—emotional, high-impact visual storytelling for physical and digital brands.</p>
+          </div>
+        </header>
+
+        <!-- VIDEOS (3) -->
+        <div class="subsection-label">
+          <span data-it="Video">Videos</span> <span data-it="03 clip">03 clips</span>
+        </div>
+        <div class="vplayer" data-player>
+          <div class="saas-stage">
+            <div class="saas-window">
+              <div class="saas-bar">
+                <span class="saas-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="saas-bar-title" data-player-title>3D Billboard in Singapore · Roku Gin</span>
+                <span aria-hidden="true"></span>
+              </div>
+              <div class="saas-screen">
+                <iframe data-player-frame src="https://www.youtube.com/embed/bX6L0OroREA?si=jKL91zl8DklnWeN3&autoplay=0&rel=0&showinfo=0" title="3D Billboard in Singapore · Roku Gin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe>
+              </div>
+            </div>
+          </div>
+          <ul class="vlist" role="list" aria-label="Choose a video" style="--n:3">
+            <li><button type="button" class="vitem is-active" aria-pressed="true" data-title="3D Billboard in Singapore · Roku Gin" data-src="https://www.youtube.com/embed/bX6L0OroREA?si=jKL91zl8DklnWeN3&autoplay=0&rel=0&showinfo=0">
+              <img src="https://i.ytimg.com/vi/bX6L0OroREA/hqdefault.jpg" alt="" loading="lazy" decoding="async">
+              <span class="vitem-label"><span class="vitem-num">01</span>3D Billboard in Singapore · Roku Gin</span>
+            </button></li>
+            <li><button type="button" class="vitem" aria-pressed="false" data-title="Evernote · Upgrade Plan" data-src="https://www.youtube.com/embed/c-K-4gZdBmM?autoplay=0&rel=0&showinfo=0">
+              <img src="https://i.ytimg.com/vi/c-K-4gZdBmM/hqdefault.jpg" alt="" loading="lazy" decoding="async">
+              <span class="vitem-label"><span class="vitem-num">02</span>Evernote · Upgrade Plan</span>
+            </button></li>
+            <li><button type="button" class="vitem" aria-pressed="false" data-title="Mataroa Gin · CGI Animation" data-src="https://www.youtube.com/embed/tvamWiI2yIY?autoplay=0&rel=0&showinfo=0">
+              <img src="https://i.ytimg.com/vi/tvamWiI2yIY/hqdefault.jpg" alt="" loading="lazy" decoding="async">
+              <span class="vitem-label"><span class="vitem-num">03</span>Mataroa Gin · CGI Animation</span>
+            </button></li>
+          </ul>
+          <div class="vp-captions">
+            <p class="vp-caption" data-caption="0" data-it="&lt;strong&gt;Roku Gin · Billboard 3D a Singapore.&lt;/strong&gt; Animazione di prodotto realizzata interamente in CGI, proiettata su uno schermo 3D anamorfico su un edificio in città."><strong>Roku Gin · 3D billboard in Singapore.</strong> Product animation made entirely in CGI, projected on an anamorphic 3D screen on a city building.</p>
+            <p class="vp-caption" data-caption="1" data-it="&lt;strong&gt;Evernote · Video di presentazione.&lt;/strong&gt; Realizzato come esercizio assegnato da Bending Spoons: motion graphic 2D e motion 3D pensati per coinvolgere l&#x27;utente e convincerlo a fare l&#x27;upgrade del piano." hidden><strong>Evernote · Presentation video.</strong> Created as an exercise assigned by Bending Spoons: 2D motion graphics and 3D motion designed to engage users and convince them to upgrade their plan.</p>
+            <p class="vp-caption" data-caption="2" data-it="&lt;strong&gt;Mataroa Gin · Animazione CGI.&lt;/strong&gt; Animazione di prodotto realizzata interamente in 3D, con un ambiente completamente in CGI." hidden><strong>Mataroa Gin · CGI animation.</strong> Product animation made entirely in 3D, with a full-CGI environment.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ░░ 7 · SELECTED WORK (chapter 05) ░░ -->
+    <section id="selected-work" data-theme="light">
+      <div class="work-head">
+        <div class="container">
+        <header class="chapter">
+            <div class="xline" aria-hidden="true"></div>
+            <div class="chapter-row">
+              <span class="chapter-num">05</span>
+              <span class="chapter-label" data-it="<strong>Lavori</strong>Selezionati">
+                <strong>Selected</strong>
+                Work
+              </span>
+              <span class="chapter-eyebrow" data-it="Portfolio">Portfolio</span>
+            </div>
+            <div class="chapter-head">
+              <h2 class="section-title fill" data-it="Il lavoro<br>parla da solo.">The work<br>speaks for itself.</h2>
+              <p class="section-sub" data-it="Visualizzazione 3D di prodotto, branding per ecommerce e grafica web d'impatto: ogni pixel creato con uno scopo, per convertire.">3D product visualization, ecommerce branding, and high-impact web graphics—every pixel crafted with purpose to convert.</p>
+            </div>
+          </header>
+        </div>
+      </div>
+
+      <article class="band" id="work-renders" style="--band-bg:#E4C39C" aria-labelledby="band-1-title">
+        <div class="band-info">
+          <div class="band-top">
+            <span class="band-index">01<span>/04</span></span>
+            <div>
+              <h3 class="band-title" id="band-1-title" data-it="Render di prodotto 3D premium">Premium 3D Product Renders</h3>
+              <span class="chip" data-gallery-count="premiumImages">17 images</span>
+            </div>
+          </div>
+          <div class="band-bottom">
+            <p class="band-desc" data-it="Render fotorealistici da studio e visualizzazione 3D tecnica di prodotto per ecommerce, beverage di lusso e sistemi VMC. Luci e materiali di precisione per valorizzare ogni dettaglio.">Photorealistic studio renders and technical 3D product visualization for ecommerce, luxury beverages, and VMC systems. Precision lighting and materials built to elevate every detail.</p>
+            <button type="button" class="btn" onclick="openCarousel(premiumImages)">
+              <span class="btn-label" data-it="Vedi galleria">View gallery</span>
+              <span class="btn-arrow" aria-hidden="true"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+            </button>
+          </div>
+        </div>
+        <div class="band-gallery">
+          <div class="band-track" tabindex="0" role="group" aria-labelledby="band-1-title">
+            <button type="button" class="band-card" tabindex="-1" onclick="openCarousel(premiumImages, 0)"><span class="frame"><img src="Assets/3d%20Render/ROKU_Gin/ROKU%20COMP1.webp" alt="Roku Gin bottle with cherry blossoms — photorealistic 3D product render" loading="lazy" decoding="async"></span></button>
+            <button type="button" class="band-card" tabindex="-1" onclick="openCarousel(premiumImages, 1)"><span class="frame"><img src="Assets/3d%20Render/ROKU_Gin/Immagine-ROKU1-ambiente_schermo-3d.webp" alt="Roku Gin anamorphic 3D billboard on a city building — cherry blossom scene" loading="lazy" decoding="async"></span></button>
+            <button type="button" class="band-card" tabindex="-1" onclick="openCarousel(premiumImages, 2)"><span class="frame"><img src="Assets/3d%20Render/ROKU_Gin/Immagine-ROKU2-Acqua_schermo-3d.webp" alt="Roku Gin anamorphic 3D billboard — interior scene" loading="lazy" decoding="async"></span></button>
+            <button type="button" class="band-card" tabindex="-1" onclick="openCarousel(premiumImages, 3)"><span class="frame"><img src="Assets/3d%20Render/ROKU_Gin/Immagine-ROKU3-Finale_schermo-3d.webp" alt="Roku Gin anamorphic 3D billboard — final scene" loading="lazy" decoding="async"></span></button>
+            <button type="button" class="band-card" tabindex="-1" onclick="openCarousel(premiumImages, 4)"><span class="frame"><img src="Assets/3d%20Render/ROKU_Gin/Immagine-ROKU4-ambiente_Porte-3d.webp" alt="Roku Gin anamorphic 3D billboard — sliding doors scene" loading="lazy" decoding="async"></span></button>
+            <button type="button" class="band-card" tabindex="-1" onclick="openCarousel(premiumImages, 5)"><span class="frame"><img src="Assets/3d%20Render/Bootle%20content/Mataroa-1.webp" alt="Mataroa gin bottle with flying ice cubes — 3D product render" loading="lazy" decoding="async"></span></button>
+            <button type="button" class="band-card" tabindex="-1" onclick="openCarousel(premiumImages, 6)"><span class="frame"><img src="Assets/3d%20Render/Bootle%20content/Mataroa-2.webp" alt="Mataroa gin bottle and cocktail by a lake — CGI lifestyle render" loading="lazy" decoding="async"></span></button>
+            <button type="button" class="band-card" tabindex="-1" onclick="openCarousel(premiumImages, 7)"><span class="frame"><img src="Assets/3d%20Render/Bootle%20content/Mataroa-Caduta-Goccia.webp" alt="Water drop falling in a forest — CGI render for Mataroa gin" loading="lazy" decoding="async"></span></button>
+            <button type="button" class="band-card" tabindex="-1" onclick="openCarousel(premiumImages, 8)"><span class="frame"><img src="Assets/3d%20Render/Bootle%20content/Image%20Sea-2.webp" alt="Mataroa gin bottle in a deep-blue scene with citrus — 3D render" loading="lazy" decoding="async"></span></button>
+            <button type="button" class="band-card" tabindex="-1" onclick="openCarousel(premiumImages, 9)"><span class="frame"><img src="Assets/3d%20Render/UFO/Ufo-50_Ambient.webp" alt="UFO 50 VMC unit on a house façade — 3D product visualization" loading="lazy" decoding="async"></span></button>
+            <button type="button" class="band-card" tabindex="-1" onclick="openCarousel(premiumImages, 10)"><span class="frame"><img src="Assets/3d%20Render/UFO/Ufo-50_Griglia.webp" alt="UFO 50 VMC wall grille with airflow — technical 3D render" loading="lazy" decoding="async"></span></button>
+            <button type="button" class="band-card" tabindex="-1" onclick="openCarousel(premiumImages, 11)"><span class="frame"><img src="Assets/3d%20Render/UFO/Ufo-50_tubi.webp" alt="UFO 50 VMC unit and wall duct with airflow — technical 3D render" loading="lazy" decoding="async"></span></button>
+            <button type="button" class="band-card" tabindex="-1" onclick="openCarousel(premiumImages, 12)"><span class="frame"><img src="Assets/3d%20Render/GEMINI/1_Esploso_Gemini.webp" alt="Gemini VMC unit exploded view — technical 3D render" loading="lazy" decoding="async"></span></button>
+            <button type="button" class="band-card" tabindex="-1" onclick="openCarousel(premiumImages, 13)"><span class="frame"><img src="Assets/3d%20Render/GEMINI/2_Sezionato%20_Gemini.webp" alt="Gemini VMC unit cross-section inside the wall — technical 3D render" loading="lazy" decoding="async"></span></button>
+            <button type="button" class="band-card" tabindex="-1" onclick="openCarousel(premiumImages, 14)"><span class="frame"><img src="Assets/3d%20Render/GEMINI/3_Ventola_Gemini.webp" alt="Gemini VMC fan extracting stale air — CGI render" loading="lazy" decoding="async"></span></button>
+            <button type="button" class="band-card" tabindex="-1" onclick="openCarousel(premiumImages, 15)"><span class="frame"><img src="Assets/3d%20Render/GEMINI/5_Ambiente_Gemini.webp" alt="Gemini Ø100 and Ø160 VMC unit in a living room — 3D render" loading="lazy" decoding="async"></span></button>
+            <button type="button" class="band-card" tabindex="-1" onclick="openCarousel(premiumImages, 16)"><span class="frame"><img src="Assets/3d%20Render/GEMINI/4_immagine%20esploso.webp" alt="Gemini VMC filter assembly exploded view — 3D render" loading="lazy" decoding="async"></span></button>
+          </div>
+          <div class="band-foot">
+            <span class="band-count" aria-hidden="true">01 / 17</span>
+            <span class="band-bar" aria-hidden="true"><i></i></span>
+            <span class="band-nav">
+              <button type="button" class="band-arrow" data-dir="-1" aria-label="Previous images"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M15 19l-7-7 7-7"/></svg></button>
+              <button type="button" class="band-arrow" data-dir="1" aria-label="Next images"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+            </span>
+          </div>
+        </div>
+      </article>
+      <article class="band" id="work-cgi" style="--band-bg:#DAB9B6" aria-labelledby="band-2-title">
+        <div class="band-info">
+          <div class="band-top">
+            <span class="band-index">02<span>/04</span></span>
+            <div>
+              <h3 class="band-title" id="band-2-title" data-it="Ambienti CGI &amp; mondi 3D">CGI Environments &amp; 3D Worlds</h3>
+              <span class="chip" data-gallery-count="cgiWorldImages">10 images</span>
+            </div>
+          </div>
+          <div class="band-bottom">
+            <p class="band-desc" data-it="Ambienti full-CGI, scene architettoniche e asset 3D su misura creati da zero. Modellazione, texturing e illuminazione cinematografica dall’inizio alla fine, per uno storytelling visivo professionale.">Full-CGI environments, architectural scenes, and custom 3D assets crafted from scratch. End-to-end modeling, texturing, and cinematic lighting for professional visual storytelling.</p>
+            <button type="button" class="btn" onclick="openCarousel(cgiWorldImages)">
+              <span class="btn-label" data-it="Vedi galleria">View gallery</span>
+              <span class="btn-arrow" aria-hidden="true"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+            </button>
+          </div>
+        </div>
+        <div class="band-gallery">
+          <div class="band-track" tabindex="0" role="group" aria-labelledby="band-2-title">
+            <button type="button" class="band-card" tabindex="-1" onclick="openCarousel(cgiWorldImages, 0)"><span class="frame"><img src="Assets/3d%20Render/Astronave/Composizione%20Scena%20Ambientata.webp" alt="Sci-fi spaceship in an industrial desert setting — full-CGI environment" loading="lazy" decoding="async"></span></button>
+            <button type="button" class="band-card" tabindex="-1" onclick="openCarousel(cgiWorldImages, 1)"><span class="frame"><img src="Assets/3d%20Render/Astronave/Composizione%20Scena%20Ambientata-clay.webp" alt="Spaceship environment, clay render — CGI scene" loading="lazy" decoding="async"></span></button>
+            <button type="button" class="band-card" tabindex="-1" onclick="openCarousel(cgiWorldImages, 2)"><span class="frame"><img src="Assets/3d%20Render/Astronave/Astronave%20Render.webp" alt="Spaceship on rocky ground — 3D render" loading="lazy" decoding="async"></span></button>
+            <button type="button" class="band-card" tabindex="-1" onclick="openCarousel(cgiWorldImages, 3)"><span class="frame"><img src="Assets/3d%20Render/Astronave/Astronave%20textured.webp" alt="Textured spaceship model — 3D render" loading="lazy" decoding="async"></span></button>
+            <button type="button" class="band-card" tabindex="-1" onclick="openCarousel(cgiWorldImages, 4)"><span class="frame"><img src="Assets/3d%20Render/Astronave/Astronave%20textured%202.webp" alt="Textured spaceship model with worn paint — 3D render" loading="lazy" decoding="async"></span></button>
+            <button type="button" class="band-card" tabindex="-1" onclick="openCarousel(cgiWorldImages, 5)"><span class="frame"><img src="Assets/3d%20Render/Astronave/Mesh%20Astronave%201.webp" alt="Spaceship wireframe — 3D modeling" loading="lazy" decoding="async"></span></button>
+            <button type="button" class="band-card" tabindex="-1" onclick="openCarousel(cgiWorldImages, 6)"><span class="frame"><img src="Assets/3d%20Render/Astronave/Mesh%20astronave%202.webp" alt="Spaceship wireframe, side view — 3D modeling" loading="lazy" decoding="async"></span></button>
+            <button type="button" class="band-card" tabindex="-1" onclick="openCarousel(cgiWorldImages, 7)"><span class="frame"><img src="Assets/3d%20Render/Templio/JAPAN-TEMPLE.webp" alt="Japanese temple with torii gate in a forest — CGI environment" loading="lazy" decoding="async"></span></button>
+            <button type="button" class="band-card" tabindex="-1" onclick="openCarousel(cgiWorldImages, 8)"><span class="frame"><img src="Assets/3d%20Render/Corridoio%20Combattimento/Sfondo-corridio_15.webp" alt="Dark corridor combat scene — CGI environment" loading="lazy" decoding="async"></span></button>
+            <button type="button" class="band-card" tabindex="-1" onclick="openCarousel(cgiWorldImages, 9)"><span class="frame"><img src="Assets/3d%20Render/Scene%20Ambienti%20Vari/render-casa-def-senza-errori-def.webp" alt="Abandoned overgrown house in a forest — CGI environment" loading="lazy" decoding="async"></span></button>
+          </div>
+          <div class="band-foot">
+            <span class="band-count" aria-hidden="true">01 / 10</span>
+            <span class="band-bar" aria-hidden="true"><i></i></span>
+            <span class="band-nav">
+              <button type="button" class="band-arrow" data-dir="-1" aria-label="Previous images"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M15 19l-7-7 7-7"/></svg></button>
+              <button type="button" class="band-arrow" data-dir="1" aria-label="Next images"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+            </span>
+          </div>
+        </div>
+      </article>
+      <article class="band" id="work-branding" style="--band-bg:#C7C8DD" aria-labelledby="band-3-title">
+        <div class="band-info">
+          <div class="band-top">
+            <span class="band-index">03<span>/04</span></span>
+            <div>
+              <h3 class="band-title" id="band-3-title" data-it="Branding digitale &amp; Web UI/UX">Digital Branding &amp; Web UI/UX</h3>
+              <span class="chip" data-gallery-count="webBrandingImages">08 images</span>
+            </div>
+          </div>
+          <div class="band-bottom">
+            <p class="band-desc" data-it="Presenza online strategica, identità di brand e web design UI/UX orientato alla conversione. Interfacce moderne e responsive progettate per rafforzare il posizionamento digitale e portare risultati.">Strategic online presence, brand identity, and conversion-focused UI/UX web design. Modern, responsive interfaces engineered to strengthen digital positioning and drive results.</p>
+            <button type="button" class="btn" onclick="openCarousel(webBrandingImages)">
+              <span class="btn-label" data-it="Vedi galleria">View gallery</span>
+              <span class="btn-arrow" aria-hidden="true"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+            </button>
+          </div>
+        </div>
+        <div class="band-gallery">
+          <div class="band-track" tabindex="0" role="group" aria-labelledby="band-3-title">
+            <button type="button" class="band-card" tabindex="-1" onclick="openCarousel(webBrandingImages, 0)"><span class="frame"><img src="Assets/Graphics/Website%20Mockup/Mockup%20Sito%20Web%20Beffort.webp" alt="Beffort website on desktop, laptop and phone — web design mockup" loading="lazy" decoding="async"></span></button>
+            <button type="button" class="band-card" tabindex="-1" onclick="openCarousel(webBrandingImages, 1)"><span class="frame"><img src="Assets/Graphics/Website%20Mockup/Mockup%20Sito%20Web%20SIPA%201.webp" alt="SIPA website on a desktop monitor — web design mockup" loading="lazy" decoding="async"></span></button>
+            <button type="button" class="band-card" tabindex="-1" onclick="openCarousel(webBrandingImages, 2)"><span class="frame"><img src="Assets/Graphics/Website%20Mockup/Mockup%20Sito%20Web%20SIPA%202.webp" alt="SIPA website pages — web design mockup" loading="lazy" decoding="async"></span></button>
+            <button type="button" class="band-card" tabindex="-1" onclick="openCarousel(webBrandingImages, 3)"><span class="frame"><img src="Assets/Graphics/Website%20Mockup/Mockup%20Sito%20Web%20WD99.webp" alt="WD99 website on desktop, laptop and phone — web design mockup" loading="lazy" decoding="async"></span></button>
+            <button type="button" class="band-card" tabindex="-1" onclick="openCarousel(webBrandingImages, 4)"><span class="frame"><img src="Assets/Graphics/Website%20Mockup/Mockup%20Sito%20Web%20WInk.webp" alt="Wink website pages — web design mockup" loading="lazy" decoding="async"></span></button>
+            <button type="button" class="band-card" tabindex="-1" onclick="openCarousel(webBrandingImages, 5)"><span class="frame"><img src="Assets/Graphics/Mockup%20e%20Immagini%20coordinate/Immagine%20Coordinata%20Accessibilit%C3%A0%20Online.webp" alt="Accessibilità Online brand identity — logo and coordinated stationery" loading="lazy" decoding="async"></span></button>
+            <button type="button" class="band-card" tabindex="-1" onclick="openCarousel(webBrandingImages, 6)"><span class="frame"><img src="Assets/Graphics/Mockup%20e%20Immagini%20coordinate/Immagine%20coordinata%20Magic%20Duo.webp" alt="Magic Duo brand identity — logo and coordinated materials" loading="lazy" decoding="async"></span></button>
+            <button type="button" class="band-card" tabindex="-1" onclick="openCarousel(webBrandingImages, 7)"><span class="frame"><img src="Assets/Graphics/Mockup%20e%20Immagini%20coordinate/Immagine%20Coordinata%20Pedane%20Radianti.webp" alt="Pedane Radianti brand identity — logo and signage" loading="lazy" decoding="async"></span></button>
+          </div>
+          <div class="band-foot">
+            <span class="band-count" aria-hidden="true">01 / 08</span>
+            <span class="band-bar" aria-hidden="true"><i></i></span>
+            <span class="band-nav">
+              <button type="button" class="band-arrow" data-dir="-1" aria-label="Previous images"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M15 19l-7-7 7-7"/></svg></button>
+              <button type="button" class="band-arrow" data-dir="1" aria-label="Next images"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+            </span>
+          </div>
+        </div>
+      </article>
+      <article class="band" id="work-catalogues" style="--band-bg:#E9E9F1" aria-labelledby="band-4-title">
+        <div class="band-info">
+          <div class="band-top">
+            <span class="band-index">04<span>/04</span></span>
+            <div>
+              <h3 class="band-title" id="band-4-title" data-it="Cataloghi &amp; brochure di brand">Brand Catalogues &amp; Brochures</h3>
+              <span class="chip" data-gallery-count="catalogueImages">12 images</span>
+            </div>
+          </div>
+          <div class="band-bottom">
+            <p class="band-desc" data-it="Comunicazione di brand coerente online e offline con cataloghi tecnici, brochure aziendali e impaginazioni editoriali pensate per chiarezza e impatto commerciale.">Cohesive online and offline brand communication through technical catalogues, corporate brochures, and editorial layouts designed for clarity and commercial impact.</p>
+            <button type="button" class="btn" onclick="openCarousel(catalogueImages)">
+              <span class="btn-label" data-it="Vedi galleria">View gallery</span>
+              <span class="btn-arrow" aria-hidden="true"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+            </button>
+          </div>
+        </div>
+        <div class="band-gallery">
+          <div class="band-track" tabindex="0" role="group" aria-labelledby="band-4-title">
+            <button type="button" class="band-card" tabindex="-1" onclick="openCarousel(catalogueImages, 0)"><span class="frame"><img src="Assets/3d%20Render/Fancoil/Copertina-Brucure-ONE.webp" alt="Oerre ONE M brochure cover — catalogue mockup" loading="lazy" decoding="async"></span></button>
+            <button type="button" class="band-card" tabindex="-1" onclick="openCarousel(catalogueImages, 1)"><span class="frame"><img src="Assets/3d%20Render/Fancoil/Copertina-Brucure-ONE-2.webp" alt="Oerre ONE M brochure — inside spread 1" loading="lazy" decoding="async"></span></button>
+            <button type="button" class="band-card" tabindex="-1" onclick="openCarousel(catalogueImages, 2)"><span class="frame"><img src="Assets/3d%20Render/Fancoil/Copertina-Brucure-ONE-3.webp" alt="Oerre ONE M brochure — inside spread 2" loading="lazy" decoding="async"></span></button>
+            <button type="button" class="band-card" tabindex="-1" onclick="openCarousel(catalogueImages, 3)"><span class="frame"><img src="Assets/3d%20Render/Fancoil/Copertina-Brucure-ONE-4.webp" alt="Oerre ONE M brochure — inside spread 3" loading="lazy" decoding="async"></span></button>
+            <button type="button" class="band-card" tabindex="-1" onclick="openCarousel(catalogueImages, 4)"><span class="frame"><img src="Assets/3d%20Render/Fancoil/Copertina-Brucure-ONE-5.webp" alt="Oerre ONE M brochure — inside spread 4" loading="lazy" decoding="async"></span></button>
+            <button type="button" class="band-card" tabindex="-1" onclick="openCarousel(catalogueImages, 5)"><span class="frame"><img src="Assets/3d%20Render/Fancoil/Copertina-Brucure-ONE-6.webp" alt="Oerre ONE M brochure — inside spread 5" loading="lazy" decoding="async"></span></button>
+            <button type="button" class="band-card" tabindex="-1" onclick="openCarousel(catalogueImages, 6)"><span class="frame"><img src="Assets/3d%20Render/Fancoil/Copertina-Brucure-ONE-7.webp" alt="Oerre ONE M brochure — inside spread 6" loading="lazy" decoding="async"></span></button>
+            <button type="button" class="band-card" tabindex="-1" onclick="openCarousel(catalogueImages, 7)"><span class="frame"><img src="Assets/Graphics/Beffort%20Brochure/%20MOCKUP%204%20BEFFORT.webp" alt="Beffort brochure covers — print mockup" loading="lazy" decoding="async"></span></button>
+            <button type="button" class="band-card" tabindex="-1" onclick="openCarousel(catalogueImages, 8)"><span class="frame"><img src="Assets/Graphics/Beffort%20Brochure/MOCKUP%206%20BEFFORT.webp" alt="Beffort brochure — print mockup" loading="lazy" decoding="async"></span></button>
+            <button type="button" class="band-card" tabindex="-1" onclick="openCarousel(catalogueImages, 9)"><span class="frame"><img src="Assets/Graphics/Beffort%20Brochure/MOCKUP%20BEFFORT%201.webp" alt="Beffort brochure — mission and vision spread" loading="lazy" decoding="async"></span></button>
+            <button type="button" class="band-card" tabindex="-1" onclick="openCarousel(catalogueImages, 10)"><span class="frame"><img src="Assets/Graphics/Beffort%20Brochure/MOCKUP%20BEFFORT%202.webp" alt="Beffort brochure — services and innovation spread" loading="lazy" decoding="async"></span></button>
+            <button type="button" class="band-card" tabindex="-1" onclick="openCarousel(catalogueImages, 11)"><span class="frame"><img src="Assets/Graphics/Beffort%20Brochure/MOCKUP%20BEFFORT%203.webp" alt="Beffort brochure — objectives spread" loading="lazy" decoding="async"></span></button>
+          </div>
+          <div class="band-foot">
+            <span class="band-count" aria-hidden="true">01 / 12</span>
+            <span class="band-bar" aria-hidden="true"><i></i></span>
+            <span class="band-nav">
+              <button type="button" class="band-arrow" data-dir="-1" aria-label="Previous images"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M15 19l-7-7 7-7"/></svg></button>
+              <button type="button" class="band-arrow" data-dir="1" aria-label="Next images"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+            </span>
+          </div>
+        </div>
+      </article>
+    </section>
+  </div>
 
   <!-- ░░ CONTACT SECTION ░░ -->
   <section id="contact" class="contact-section" data-theme="light">
@@ -2347,10 +2323,12 @@
       <!-- Right — Form -->
       <div class="contact-right reveal reveal-delay-1">
 
-        <form class="contact-form" id="contactForm" onsubmit="handleContactSubmit(event)">
+        <form class="contact-form" id="contactForm" onsubmit="handleContactSubmit(event)" novalidate>
+
+          <p class="cf-intro" data-it="Tutti i campi sono obbligatori.">All fields are required.</p>
 
           <div class="cf-fields">
-            <!-- 01 Name -->
+            <!-- 01 -->
             <div class="cf-field" id="field-name">
               <label class="cf-label" for="name">
                 <span class="cf-label-num">01</span> <span data-it="Il Tuo Nome">Your Name</span>
@@ -2364,13 +2342,15 @@
                   placeholder="e.g. John Doe"
                   data-it-placeholder="es. Mario Rossi"
                   autocomplete="name"
+                  aria-describedby="name-error"
                   required
                 />
                 <div class="cf-input-line"></div>
               </div>
+              <p class="cf-error" id="name-error"></p>
             </div>
 
-            <!-- 02 Email -->
+            <!-- 02 -->
             <div class="cf-field" id="field-email">
               <label class="cf-label" for="email">
                 <span class="cf-label-num">02</span> <span data-it="La Tua Email">Your Email</span>
@@ -2384,13 +2364,16 @@
                   placeholder="hello@yourbrand.com"
                   data-it-placeholder="ciao@tuobrand.com"
                   autocomplete="email"
+                  inputmode="email"
+                  aria-describedby="email-error"
                   required
                 />
                 <div class="cf-input-line"></div>
               </div>
+              <p class="cf-error" id="email-error"></p>
             </div>
 
-            <!-- 03 Message -->
+            <!-- 03 -->
             <div class="cf-field" id="field-message">
               <label class="cf-label" for="message">
                 <span class="cf-label-num">03</span> <span data-it="Il Tuo Messaggio">Your Message</span>
@@ -2403,18 +2386,20 @@
                   placeholder="Tell me about your product, what you need, and when…"
                   data-it-placeholder="Parlami del tuo prodotto, di cosa hai bisogno e per quando…"
                   rows="5"
+                  aria-describedby="message-error"
                   required
                 ></textarea>
                 <div class="cf-input-line"></div>
               </div>
+              <p class="cf-error" id="message-error"></p>
             </div>
           </div>
 
-          <!-- Submit -->
+          <!-- Submit: under the form, same split style as every CTA, a little taller -->
           <div class="cf-footer">
             <button class="cf-submit" type="submit" id="cfSubmitBtn">
               <span class="cf-submit-text" data-it="Invia Messaggio">Send Message</span>
-              <span class="cf-submit-icon">
+              <span class="cf-submit-icon" aria-hidden="true">
                 <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                   <path d="M5 12h14M13 6l6 6-6 6"/>
                 </svg>
@@ -2448,7 +2433,7 @@
         Tell me about your brand. I'll show you what it could look like — no commitment, no cost.
       </p>
       <div class="cta-btns reveal reveal-delay-2">
-        <a href="mailto:lorenzocordioli02@gmail.com" class="btn btn-light">
+        <a href="#contact" class="btn btn-light">
           <span class="btn-label" data-it="Richiedi un Preventivo">Get a Free Quote</span>
           <span class="btn-arrow" aria-hidden="true"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
         </a>
@@ -2571,7 +2556,12 @@
       en: {
         images: 'images', close: 'Close', prev: 'Previous image', next: 'Next image',
         gallery: 'Image gallery', image: 'Image', of: 'of', chooseVideo: 'Choose a video',
-        required: 'Please fill in the required fields.',
+        prevImages: 'Previous images', nextImages: 'Next images',
+        required: 'Check the highlighted fields.',
+        errName: 'Enter your name.',
+        errEmail: 'Enter your email address.',
+        errEmailFormat: 'Check your email address — it should look like name@brand.com.',
+        errMessage: 'Write a few lines about your project.',
         sending: 'Sending…', send: 'Send Message',
         sent: "✓ Message sent — I'll be in touch within 24 hours.",
         failed: 'Something went wrong. Email me directly at lorenzocordioli02@gmail.com'
@@ -2579,7 +2569,12 @@
       it: {
         images: 'immagini', close: 'Chiudi', prev: 'Immagine precedente', next: 'Immagine successiva',
         gallery: 'Galleria immagini', image: 'Immagine', of: 'di', chooseVideo: 'Scegli un video',
-        required: 'Compila i campi obbligatori.',
+        prevImages: 'Immagini precedenti', nextImages: 'Immagini successive',
+        required: 'Controlla i campi evidenziati.',
+        errName: 'Inserisci il tuo nome.',
+        errEmail: 'Inserisci il tuo indirizzo email.',
+        errEmailFormat: "Controlla l'indirizzo email: deve essere come nome@brand.com.",
+        errMessage: 'Scrivi qualche riga sul tuo progetto.',
         sending: 'Invio in corso…', send: 'Invia Messaggio',
         sent: '✓ Messaggio inviato — ti risponderò entro 24 ore.',
         failed: 'Qualcosa è andato storto. Scrivimi direttamente a lorenzocordioli02@gmail.com'
@@ -2595,7 +2590,7 @@
     }
 
     function refreshDynamicText() {
-      // Image count on each project panel (read from the arrays below)
+      // Image count on each project band (read from the arrays below)
       document.querySelectorAll('[data-gallery-count]').forEach(el => {
         const list = galleries[el.getAttribute('data-gallery-count')];
         if (list) el.textContent = pad2(list.length) + ' ' + t('images');
@@ -2611,9 +2606,11 @@
       carouselModal.querySelector('.carousel-prev').setAttribute('aria-label', t('prev'));
       carouselModal.querySelector('.carousel-next').setAttribute('aria-label', t('next'));
       if (currentGallery.length) carouselImg.alt = t('image') + ' ' + (currentSlide + 1) + ' ' + t('of') + ' ' + currentGallery.length;
-      // Video strip label
-      const cinemaList = document.querySelector('.cinema-list');
-      if (cinemaList) cinemaList.setAttribute('aria-label', t('chooseVideo'));
+      // Video strips and carousel arrows
+      document.querySelectorAll('.vlist').forEach(list => list.setAttribute('aria-label', t('chooseVideo')));
+      document.querySelectorAll('.band-arrow').forEach(b => b.setAttribute('aria-label', t(b.dataset.dir === '-1' ? 'prevImages' : 'nextImages')));
+      // Form messages already on screen
+      document.querySelectorAll('.cf-error').forEach(m => { if (m.dataset.err) m.textContent = t(m.dataset.err); });
       // Submit button, if a message is not being sent
       const submitText = document.querySelector('.cf-submit-text');
       if (submitText && !document.getElementById('cfSubmitBtn').disabled) submitText.textContent = t('send');
@@ -2659,7 +2656,7 @@
       "Assets/3d%20Render/Fancoil/Copertina-Brucure-ONE-5.webp",
       "Assets/3d%20Render/Fancoil/Copertina-Brucure-ONE-6.webp",
       "Assets/3d%20Render/Fancoil/Copertina-Brucure-ONE-7.webp",
-      "Assets/Graphics/Beffort%20Brochure/MOCKUP%204%20BEFFORT.webp",
+      "Assets/Graphics/Beffort%20Brochure/%20MOCKUP%204%20BEFFORT.webp",   // the file name starts with a space
       "Assets/Graphics/Beffort%20Brochure/MOCKUP%206%20BEFFORT.webp",
       "Assets/Graphics/Beffort%20Brochure/MOCKUP%20BEFFORT%201.webp",
       "Assets/Graphics/Beffort%20Brochure/MOCKUP%20BEFFORT%202.webp",
@@ -2699,7 +2696,14 @@
       "Assets/3d%20Render/Scene%20Ambienti%20Vari/render-casa-def-senza-errori-def.webp"
     ];
 
-    const galleries = { bottleImages, astronaveImages, fancoilImages, websiteImages, geminiImages, mockupImages, galleryImages };
+    // Section 7 · the four bands (same files as above, grouped by subject)
+    const premiumImages = bottleImages.concat(geminiImages);
+    const cgiWorldImages = astronaveImages.concat(galleryImages.filter(src => !astronaveImages.includes(src)));
+    const webBrandingImages = websiteImages.concat(mockupImages);
+    const catalogueImages = fancoilImages;
+
+    const galleries = { bottleImages, astronaveImages, fancoilImages, websiteImages, geminiImages, mockupImages, galleryImages,
+                        premiumImages, cgiWorldImages, webBrandingImages, catalogueImages };
 
     let currentSlide = 0;
     let currentGallery = [];
@@ -2799,25 +2803,13 @@
       /* Reset previous states */
       feedback.className   = 'cf-feedback';
       feedback.textContent = '';
-      document.querySelectorAll('.cf-field').forEach((f) => f.classList.remove('invalid'));
 
-      /* Validate */
-      let valid = true;
-      if (!name.value.trim()) {
-        document.getElementById('field-name').classList.add('invalid');
-        valid = false;
-      }
-      if (!email.value || !email.value.includes('@')) {
-        document.getElementById('field-email').classList.add('invalid');
-        valid = false;
-      }
-      if (!message.value.trim()) {
-        document.getElementById('field-message').classList.add('invalid');
-        valid = false;
-      }
-      if (!valid) {
+      /* Validate: one clear message under each field that needs fixing */
+      const firstInvalid = [name, email, message].map(validateField).find(Boolean);
+      if (firstInvalid) {
         feedback.textContent = t('required');
         feedback.classList.add('error');
+        firstInvalid.focus();
         return;
       }
 
@@ -2843,6 +2835,7 @@
             feedback.textContent = t('sent');
             feedback.classList.add('success');
             form.reset();
+            [name, email, message].forEach(input => input.setAttribute('aria-invalid', 'false'));
           } else {
             throw new Error('Server error');
           }
@@ -2857,10 +2850,31 @@
         });
     }
 
+    // Checks one field, shows or clears its message; returns the input when it needs fixing
+    function validateField(input) {
+      const value = input.value.trim();
+      let err = '';
+      if (input.id === 'email') err = !value ? 'errEmail' : (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value) ? '' : 'errEmailFormat');
+      else if (!value) err = input.id === 'name' ? 'errName' : 'errMessage';
+      const field = input.closest('.cf-field');
+      const msg = field.querySelector('.cf-error');
+      field.classList.toggle('invalid', !!err);
+      input.setAttribute('aria-invalid', err ? 'true' : 'false');
+      if (msg) { msg.dataset.err = err; msg.textContent = err ? t(err) : ''; }
+      return err ? input : null;
+    }
+
+    // A flagged field clears its message as soon as it is fixed; a filled field is checked on leave
+    ['name', 'email', 'message'].forEach(id => {
+      const input = document.getElementById(id);
+      input.addEventListener('input', () => { if (input.closest('.cf-field').classList.contains('invalid')) validateField(input); });
+      input.addEventListener('blur', () => { if (input.value.trim()) validateField(input); });
+    });
+
     /* ══════════════════════════════════════════════════════════════
        INTERFACE & MOTION (V4)
-       Hero orbit, marquee, nav, title fill, stacked panels,
-       horizontal gallery, timeline, slider hint, world map.
+       Hero orbit, marquee, nav, monitor frames, video strips, title fill,
+       work carousels, timeline, slider hint, world map.
        ══════════════════════════════════════════════════════════════ */
     (function () {
       const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -2934,16 +2948,32 @@
       }
       setTimeout(() => orbit.classList.add('is-drawn'), 2600);
 
-      /* ── 3. Marquee: speeds up with scroll velocity ── */
+      /* ── 3. Marquee: always fills the strip edge to edge, speeds up with scroll velocity ── */
       const track = hero.querySelector('.strip-track');
-      let mqX = 0, mqHalf = 0, mqSpeed = 40;
-      function measureMarquee() { mqHalf = track.scrollWidth / 2; }
+      const loopItems = Array.from(track.children);            // the original items = one loop
+      let mqX = 0, mqLoop = 0, mqSpeed = 40;
+      function measureMarquee() {
+        track.querySelectorAll('[data-clone]').forEach(n => n.remove());
+        mqLoop = track.scrollWidth;
+        if (!mqLoop) return;
+        // enough copies to cover the widest screen while one loop slides out on the left
+        const copies = Math.max(1, Math.ceil(vw / mqLoop));
+        for (let c = 0; c < copies; c++) {
+          loopItems.forEach(n => {
+            const k = n.cloneNode(true);
+            k.setAttribute('data-clone', '');
+            track.appendChild(k);
+          });
+        }
+        mqX = mqX % mqLoop;
+        track.style.transform = `translate3d(${mqX.toFixed(2)}px,0,0)`;
+      }
       function stepMarquee(dt, velocity) {
-        if (!mqHalf) return;
+        if (!mqLoop) return;
         const target = 40 + Math.min(Math.abs(velocity) * 0.35, 420);
         mqSpeed += (target - mqSpeed) * 0.08;
         mqX -= mqSpeed * dt;
-        if (mqX <= -mqHalf) mqX += mqHalf;
+        if (mqX <= -mqLoop) mqX += mqLoop;
         track.style.transform = `translate3d(${mqX.toFixed(2)}px,0,0)`;
       }
 
@@ -2951,20 +2981,14 @@
       const themed = Array.from(document.querySelectorAll('[data-theme]'));
       const spyLinks = Array.from(document.querySelectorAll('.nav-links a[href^="#"]'));
       const spyTargets = spyLinks.map(a => document.querySelector(a.getAttribute('href')));
-      const firstPanel = document.querySelector('.panel');
-      let panelsPinned = false;
       function updateNav(sy) {
         const probe = navH * 0.5;
-        let theme = 'light', overPanel = false;
+        let theme = 'light';
         for (const el of themed) {
           const r = el.getBoundingClientRect();
-          if (r.top <= probe && r.bottom > probe) {
-            theme = el.getAttribute('data-theme');
-            overPanel = el.classList.contains('panel');
-          }
+          if (r.top <= probe && r.bottom > probe) theme = el.getAttribute('data-theme');
         }
         nav.classList.toggle('on-dark', theme === 'dark');
-        nav.classList.toggle('is-clear', overPanel && panelsPinned);
         nav.classList.toggle('at-top', sy < 10);
         const line = vh * 0.38;
         spyTargets.forEach((section, i) => {
@@ -2974,47 +2998,43 @@
         });
       }
 
-      // Keyboard users: a focused panel is scrolled fully into view, never left under the next one
-      const stack = document.querySelector('.stack');
-      document.querySelectorAll('.panel').forEach((panel, i) => {
-        panel.addEventListener('focusin', () => {
-          if (!panelsPinned) return;
-          const top = stack.getBoundingClientRect().top + window.scrollY + i * panel.offsetHeight;
-          if (Math.abs(window.scrollY - top) > 2) window.scrollTo({ top, behavior: reduceMotion ? 'instant' : 'smooth' });
-        });
-      });
-
-      /* ── SaaS spotlight: the app window stands up, the facts slide in ── */
-      const saasStage = document.querySelector('.saas-stage');
+      /* ── 5. Monitor frames: the screen "stands up" while it scrolls into view ── */
+      const stages = Array.from(document.querySelectorAll('.saas-stage'));
       function updateSaas() {
-        if (!saasStage || reduceMotion) return;
-        const r = saasStage.getBoundingClientRect();
-        if (r.bottom < -100 || r.top > vh + 100) return;
-        saasStage.style.setProperty('--saas-p', clamp((vh - r.top) / (vh * 0.62)).toFixed(3));
+        if (reduceMotion) return;
+        for (const st of stages) {
+          const r = st.getBoundingClientRect();
+          if (r.bottom < -100 || r.top > vh + 100) continue;
+          st.style.setProperty('--saas-p', clamp((vh - r.top) / (vh * 0.62)).toFixed(3));
+        }
       }
 
-      /* ── Screening room: switch clips on the single screen ── */
-      const cinemaItems = Array.from(document.querySelectorAll('.cinema-item'));
-      cinemaItems.forEach(item => item.addEventListener('click', () => {
-        if (item.classList.contains('is-active')) return;
-        cinemaItems.forEach(b => {
-          b.classList.toggle('is-active', b === item);
-          b.setAttribute('aria-pressed', b === item ? 'true' : 'false');
-        });
-        // A fresh iframe avoids adding entries to the browser history
-        const old = document.getElementById('cinemaFrame');
-        const next = old.cloneNode(false);
-        next.removeAttribute('loading');
-        next.setAttribute('title', item.getAttribute('data-title'));
-        next.setAttribute('src', item.getAttribute('data-src').replace('autoplay=0', 'autoplay=1'));
-        old.replaceWith(next);
-        const r = next.getBoundingClientRect();
-        const player = next.closest('.cinema-player');
-        const pr = player.getBoundingClientRect();
-        if (pr.top < navH || pr.bottom > vh) player.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' });
-      }));
+      /* ── 6. Video showcases: one monitor per section, a strip to switch clips ── */
+      document.querySelectorAll('[data-player]').forEach(player => {
+        const items = Array.from(player.querySelectorAll('.vitem'));
+        const barTitle = player.querySelector('[data-player-title]');
+        const captions = Array.from(player.querySelectorAll('.vp-caption'));
+        items.forEach((item, i) => item.addEventListener('click', () => {
+          if (item.classList.contains('is-active')) return;
+          items.forEach(b => {
+            b.classList.toggle('is-active', b === item);
+            b.setAttribute('aria-pressed', b === item ? 'true' : 'false');
+          });
+          // A fresh iframe avoids adding entries to the browser history
+          const old = player.querySelector('[data-player-frame]');
+          const next = old.cloneNode(false);
+          next.removeAttribute('loading');
+          next.setAttribute('title', item.dataset.title);
+          next.setAttribute('src', item.dataset.src.replace('autoplay=0', 'autoplay=1'));
+          old.replaceWith(next);
+          if (barTitle) barTitle.textContent = item.dataset.title;
+          captions.forEach(c => { c.hidden = c.dataset.caption !== String(i); });
+          const r = player.getBoundingClientRect();
+          if (r.top < navH || r.bottom > vh) player.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' });
+        }));
+      });
 
-      /* ── 5. Titles fill letter by letter ── */
+      /* ── 7. Titles fill letter by letter ── */
       const fills = Array.from(document.querySelectorAll('.fill'));
       function updateFills() {
         for (const el of fills) {
@@ -3025,40 +3045,82 @@
         }
       }
 
-      /* ── 6. Horizontal gallery ── */
-      const hg = document.getElementById('hgallery');
-      const hgTrack = hg.querySelector('.hgallery-track');
-      const hgCards = Array.from(hg.querySelectorAll('.gallery-card'));
-      const hgCount = hg.querySelector('.hgallery-count');
-      const hgBar = hg.querySelector('.hgallery-bar i');
-      const pinQuery = window.matchMedia('(min-width: 900px) and (min-height: 600px)');
-      let hgPinned = false, hgDist = 0;
-      function setGalleryProgress(p) {
-        hgBar.style.transform = `scaleX(${p.toFixed(4)})`;
-        hgCount.textContent = pad2(Math.round(p * (hgCards.length - 1)) + 1) + ' / ' + pad2(hgCards.length);
-      }
-      function measureGallery() {
-        hgPinned = !reduceMotion && pinQuery.matches;
-        hg.classList.toggle('is-pinned', hgPinned);
-        if (!hgPinned) { hg.style.height = ''; hgTrack.style.transform = ''; return; }
-        hgDist = Math.max(0, hgTrack.scrollWidth - vw);
-        hg.style.height = (vh + hgDist) + 'px';
-      }
-      function updateGallery() {
-        if (!hgPinned) return;
-        const r = hg.getBoundingClientRect();
-        const total = r.height - vh;
-        const p = total > 0 ? clamp(-r.top / total) : 0;
-        hgTrack.style.transform = `translate3d(${(-p * hgDist).toFixed(1)}px,0,0)`;
-        setGalleryProgress(p);
-      }
-      hgTrack.addEventListener('scroll', () => {
-        if (hgPinned) return;
-        const max = hgTrack.scrollWidth - hgTrack.clientWidth;
-        setGalleryProgress(max > 0 ? hgTrack.scrollLeft / max : 0);
-      }, { passive: true });
+      /* ── 8. Selected work: free-scrolling carousels (the page scroll is never hijacked) ── */
+      const bands = Array.from(document.querySelectorAll('.band')).map(band => {
+        const strip = band.querySelector('.band-track');
+        const cards = Array.from(strip.querySelectorAll('.band-card'));
+        const count = band.querySelector('.band-count');
+        const bar = band.querySelector('.band-bar i');
+        const prev = band.querySelector('.band-arrow[data-dir="-1"]');
+        const next = band.querySelector('.band-arrow[data-dir="1"]');
+        const n = cards.length;
 
-      /* ── 7. Process timeline ── */
+        function update() {
+          const max = strip.scrollWidth - strip.clientWidth;
+          const x = strip.scrollLeft;
+          const p = max > 0 ? clamp(x / max) : 0;
+          count.textContent = pad2(Math.round(p * (n - 1)) + 1) + ' / ' + pad2(n);
+          bar.style.transform = `scaleX(${(strip.scrollWidth ? clamp((x + strip.clientWidth) / strip.scrollWidth) : 1).toFixed(4)})`;
+          prev.disabled = x <= 2;
+          next.disabled = x >= max - 2;
+        }
+        let raf = 0;
+        strip.addEventListener('scroll', () => {
+          if (raf) return;
+          raf = requestAnimationFrame(() => { raf = 0; update(); });
+        }, { passive: true });
+
+        // Arrows: one card at a time
+        function go(dir) {
+          const gap = parseFloat(getComputedStyle(strip).columnGap) || 0;
+          strip.scrollBy({ left: dir * (cards[0].getBoundingClientRect().width + gap), behavior: reduceMotion ? 'auto' : 'smooth' });
+        }
+        prev.addEventListener('click', () => go(-1));
+        next.addEventListener('click', () => go(1));
+
+        // Mouse: drag the strip as on a touch screen; a drag never opens the lightbox
+        let drag = null, blockClickUntil = 0;
+        strip.addEventListener('pointerdown', (e) => {
+          if (e.pointerType !== 'mouse' || e.button !== 0) return;
+          drag = { id: e.pointerId, x: e.clientX, left: strip.scrollLeft, moved: false };
+        });
+        strip.addEventListener('pointermove', (e) => {
+          if (!drag || e.pointerId !== drag.id) return;
+          const dx = e.clientX - drag.x;
+          if (!drag.moved) {
+            if (Math.abs(dx) < 6) return;
+            drag.moved = true;
+            strip.classList.add('is-dragging');
+            strip.setPointerCapture(e.pointerId);
+          }
+          strip.scrollLeft = drag.left - dx;
+        });
+        const endDrag = (e) => {
+          if (!drag || (e && e.pointerId !== drag.id)) return;
+          const moved = drag.moved;
+          drag = null;
+          if (!moved) return;
+          blockClickUntil = performance.now() + 150;
+          strip.classList.remove('is-dragging');
+          // settle on the nearest card
+          const x = strip.scrollLeft;
+          let best = 0;
+          cards.forEach((c, i) => { if (Math.abs(c.offsetLeft - x) < Math.abs(cards[best].offsetLeft - x)) best = i; });
+          strip.scrollTo({ left: Math.min(cards[best].offsetLeft, strip.scrollWidth - strip.clientWidth), behavior: reduceMotion ? 'auto' : 'smooth' });
+        };
+        strip.addEventListener('pointerup', endDrag);
+        strip.addEventListener('pointercancel', endDrag);
+        strip.addEventListener('lostpointercapture', endDrag);
+        strip.addEventListener('click', (e) => {
+          if (performance.now() < blockClickUntil) { e.preventDefault(); e.stopPropagation(); }
+        }, true);
+        strip.addEventListener('dragstart', (e) => e.preventDefault());
+
+        update();
+        return { update };
+      });
+
+      /* ── 9. Process timeline ── */
       const timeline = document.querySelector('.timeline');
       const tRail = timeline.querySelector('.timeline-rail');
       const tFill = timeline.querySelector('.timeline-fill');
@@ -3092,7 +3154,7 @@
         tSteps.forEach((step, i) => step.classList.toggle('is-on', stepCenters[i] <= reached));
       }
 
-      /* ── 8. Before / after sliders: a one-time hint ── */
+      /* ── 10. Before / after sliders: a one-time hint ── */
       const hintIO = new IntersectionObserver((entries) => entries.forEach(e => {
         if (!e.isIntersecting) return;
         hintIO.unobserve(e.target);
@@ -3123,62 +3185,7 @@
         setTimeout(() => requestAnimationFrame(tick), 350);
       }
 
-      /* ── 9. Project images "render" in buckets the first time they appear ── */
-      if (!reduceMotion) {
-        const COLS = 8, ROWS = 6;
-        const cx = (COLS - 1) / 2, cy = (ROWS - 1) / 2;
-        const order = [];
-        for (let r = 0; r < ROWS; r++) {
-          for (let c = 0; c < COLS; c++) {
-            order.push({ idx: r * COLS + c, ring: Math.max(Math.abs(c - cx), Math.abs(r - cy)), ang: Math.atan2(r - cy, c - cx) });
-          }
-        }
-        order.sort((a, b) => a.ring - b.ring || a.ang - b.ang);   // spiral from the centre
-
-        const bucketIO = new IntersectionObserver((entries) => entries.forEach(e => {
-          if (!e.isIntersecting) return;
-          bucketIO.unobserve(e.target);
-          renderBuckets(e.target);
-        }), { threshold: 0.3 });
-
-        document.querySelectorAll('.panel-frame').forEach(frame => {
-          const grid = document.createElement('div');
-          grid.className = 'buckets';
-          grid.setAttribute('aria-hidden', 'true');
-          grid.style.setProperty('--cols', COLS);
-          grid.style.setProperty('--rows', ROWS);
-          for (let i = 0; i < COLS * ROWS; i++) grid.appendChild(document.createElement('i'));
-          frame.appendChild(grid);
-          bucketIO.observe(frame);
-        });
-
-        function renderBuckets(frame) {
-          const grid = frame.querySelector('.buckets');
-          const img = frame.querySelector('img');
-          if (!grid) return;
-          let started = false;
-          const go = () => {
-            if (started) return;
-            started = true;
-            order.forEach((o, k) => {
-              const tile = grid.children[o.idx];
-              setTimeout(() => {
-                tile.classList.add('on');
-                setTimeout(() => tile.classList.add('done'), 160);
-              }, 80 + k * 17);
-            });
-            setTimeout(() => grid.remove(), 80 + order.length * 17 + 700);
-          };
-          if (img.complete) go();
-          else {
-            img.addEventListener('load', go, { once: true });
-            img.addEventListener('error', go, { once: true });
-            setTimeout(go, 4000);
-          }
-        }
-      }
-
-      /* ── 10. Statement pills draw in ── */
+      /* ── 11. Statement pills draw in ── */
       const statement = document.querySelector('.statement');
       if (statement) {
         const sIO = new IntersectionObserver((entries) => {
@@ -3187,7 +3194,7 @@
         sIO.observe(statement);
       }
 
-      /* ── 11. Dot-matrix world map behind the CTA ── */
+      /* ── 12. Dot-matrix world map behind the CTA ── */
       const map = createWorldMap(document.querySelector('#cta .cta-map'));
       function createWorldMap(canvas) {
         const noop = { resize() {}, step() {}, draw() {} };
@@ -3220,7 +3227,10 @@
           cell = mapW / COLS;
           rowH = cell * 1.12;
           const mapH = rowH * ROWS;
-          ox = narrow ? (W - mapW) / 2 : W - mapW - W * 0.03;
+          // the map ends on the right margin of the grid, like the text above it
+          const inner = document.querySelector('#cta .cta-inner');
+          const gridRight = inner ? inner.getBoundingClientRect().right - parseFloat(getComputedStyle(inner).paddingRight) - rect.left : W;
+          ox = narrow ? (W - mapW) / 2 : Math.min(W - mapW - W * 0.03, gridRight - mapW);
           oy = narrow ? H - mapH - cell * 2 : Math.max(cell * 2, H - mapH - Math.max(cell * 3, H * 0.08));
           draw(performance.now() / 1000);
         }
@@ -3301,7 +3311,6 @@
         updateNav(sy);
         updateSaas();
         updateFills();
-        updateGallery();
         updateTimeline();
       }
       window.addEventListener('scroll', () => {
@@ -3315,10 +3324,9 @@
         vh = window.innerHeight;
         navH = nav.offsetHeight;
         heroH = hero.offsetHeight;
-        panelsPinned = !!firstPanel && getComputedStyle(firstPanel).position === 'sticky';
         measureOrbit();
         measureMarquee();
-        measureGallery();
+        bands.forEach(b => b.update());
         measureTimeline();
         map.resize();
         scrollUpdate();
