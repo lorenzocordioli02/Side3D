@@ -100,7 +100,7 @@
   <script>document.documentElement.classList.replace('no-js', 'js');</script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500;600&display=swap" rel="stylesheet" />
 
   <!--
     SIDE 3D STUDIO — V6 (testi SEO/AEO/GEO in inglese e italiano, Clash Display, titoli più piccoli)
@@ -755,12 +755,12 @@
       position: relative;
       padding: var(--section-y) 0;
       overflow: hidden;
+      overflow: clip;                                   /* clips the lights without becoming a scroll container */
       isolation: isolate;
     }
     .showcase--dark {                                  /* 5 · same dark background and soft lights as the hero */
       background: var(--chapter-bg);
       color: var(--bg);
-      padding-bottom: calc(var(--section-y) / 2);       /* followed by a similar section */
     }
     .showcase--lav {                                   /* 6 · background of the former SaaS spotlight */
       background: var(--lavender);
@@ -801,7 +801,7 @@
     }
 
     /* Player: full grid width, so its edges line up with every other section */
-    .vplayer { margin-top: clamp(1.75rem, 3.5vw, 2.75rem); }
+    .vplayer { margin-top: clamp(2.75rem, 5vw, 4rem); }
 
     /* Monitor frame (main video only): the screen "stands up" while it scrolls into view */
     .saas-stage { --saas-p: 1; position: relative; perspective: 1600px; }
@@ -904,9 +904,11 @@
 
     /* One caption per clip; all share one grid cell so switching never moves the page */
     .vp-captions { display: grid; max-width: 68ch; margin-top: clamp(1rem, 2vw, 1.4rem); font-size: 0.84rem; line-height: 1.75; color: var(--ink-mid); }
-    .vp-caption { grid-area: 1 / 1; }
-    .vp-caption[hidden] { display: block; visibility: hidden; }
+    .vp-caption { grid-area: 1 / 1; visibility: hidden; }
+    .vp-caption.is-on { visibility: visible; }
     .vp-caption strong { color: var(--ink); font-weight: 600; }
+    [data-theme="dark"] .vp-captions { color: rgba(245,243,239,0.74); }
+    [data-theme="dark"] .vp-caption strong { color: var(--bg); }
 
     /* Lavender section: terracotta text is too light here (3.4:1), ink keeps 10.9:1 */
     .showcase--lav .chapter-num,
@@ -1688,13 +1690,6 @@
     /* About: the portrait opens from the bottom and settles */
     .motion-ok .about-photo-frame { position: relative; clip-path: inset(100% 0 0 0); transition: clip-path 1.3s var(--ease) 0.1s; }
     .motion-ok .about-photo-wrap.visible .about-photo-frame { clip-path: inset(0); }
-    .motion-ok .about-photo-frame::after {      /* keeps the lavender passe-partout above the photo while it settles */
-      content: '';
-      position: absolute;
-      inset: -1px;
-      box-shadow: inset 0 0 0 1px var(--rule), inset 0 0 0 7px var(--lavender);
-      pointer-events: none;
-    }
     .motion-ok .about-photo-frame img { scale: 1.12; transition: scale 1.6s var(--ease) 0.1s, filter 0.5s; }
     .motion-ok .about-photo-wrap.visible .about-photo-frame img { scale: 1; }
 
@@ -1807,15 +1802,28 @@
     .hero-lines { display: block; }
 
     /* About: a CTA to the form under the bio, in place of the card under the photo */
-    /* Photo and text share the height of the row: the CTA's bottom edge always meets the
-       photo's bottom edge (if the text is taller, the photo grows and crops instead) */
-    .about-grid { align-items: stretch; }
+    /* Same three columns as the service cards below: the photo spans the first card,
+       the bio starts on the second and the CTA is exactly as wide as the second card.
+       Photo and text share the row height, so the CTA's bottom edge meets the photo's
+       (when the text is taller, the photo grows and crops instead). */
+    .about-grid {
+      --svc-gap: clamp(1rem, 2vw, 1.5rem);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      column-gap: var(--svc-gap);
+      align-items: stretch;
+    }
     .about-photo-wrap { display: flex; flex-direction: column; }
-    .about-photo-frame { flex: 1; min-height: 0; }
-    .about-text { display: flex; flex-direction: column; }
+    .about-photo-frame { flex: 1; min-height: 0; padding: 0; background: none; border: 0; }   /* no coloured frame */
+    .about-text { grid-column: 2 / -1; display: flex; flex-direction: column; }
     .about-cta { margin-top: auto; padding-top: clamp(1.9rem, 3.2vw, 2.6rem); }
-    @media (max-width: 900px) {
+    .about-cta .btn { display: flex; width: calc((100% - var(--svc-gap)) / 2); }
+    .about-cta .btn-label { flex: 1; text-wrap: balance; }
+    @media (max-width: 1000px) {         /* narrower: photo above the text, so it never becomes a thin strip */
+      .about-grid { grid-template-columns: minmax(0, 1fr); row-gap: clamp(2.5rem, 6vw, 4rem); }
+      .about-photo-wrap { max-width: 340px; }
+      .about-text { grid-column: auto; }
       .about-photo-frame { flex: none; }      /* stacked: the photo keeps its 3:4 shape */
+      .about-cta .btn { width: auto; display: inline-flex; }
     }
     .btn-lg { font-size: 0.78rem; letter-spacing: 0.08em; }
     .btn-lg .btn-label { padding: 1.35rem 2.15rem; }
@@ -1823,6 +1831,7 @@
     .btn-lg .btn-arrow svg { width: 16px; height: 16px; }
     @media (max-width: 760px) {
       .about-cta .btn { display: flex; width: 100%; }
+      .about-cta .btn-label { text-wrap: wrap; }
       .about-cta .btn-label { flex: 1; padding: 1.2rem 1.1rem; }
     }
     /* Short phones: the headline block reaches the rings, so they fade out behind the text */
@@ -1999,7 +2008,7 @@
         <div class="about-text reveal reveal-delay-1">
           <p data-it="<strong>Il tuo prodotto merita visual migliori.</strong> Molti brand ecommerce perdono vendite perché le foto dei loro prodotti sembrano economiche o generiche. Io lo risolvo con il rendering 3D di prodotto: niente campioni fisici, niente studio fotografico, niente settimane di attesa."><strong>Your product deserves better visuals.</strong> Many ecommerce brands lose sales because their product photos look cheap or generic. I fix that with 3D product rendering: no physical samples, no photo studio, no weeks of waiting.</p>
           <p data-it="Sono Lorenzo Cordioli, l'artista 3D dietro Side 3D Studio. Dall'Italia lavoro con brand di tutto il mondo su visualizzazione 3D di prodotto, animazione in CGI, motion design e video AI. Il mio obiettivo è semplice: rendere il tuo prodotto <strong>così convincente che i clienti si fidano prima ancora di cliccare.</strong>">I'm Lorenzo Cordioli, the 3D artist behind Side 3D Studio. From Italy, I work with brands worldwide on 3D product visualization, CGI animation, motion design and AI video. My goal is simple: make your product look <strong>so good that customers trust it before they click.</strong></p>
-          <p data-it="Prima bozza in 48 ore. Revisioni finché non è esattamente come lo vuoi. E visual che trasmettono ciò che il tuo cliente <em>prova</em> quando acquista.">First draft in 48 hours. Revisions until it's exactly right. And visuals that match what your customer <em>feels</em> when they buy.</p>
+          <p data-it="Prima bozza in 48 ore, fino a due giri di revisione e visual che trasmettono ciò che il tuo cliente prova quando acquista.">First draft in 48 hours, up to two rounds of revisions, and visuals that match what your customer feels when they buy.</p>
           <div class="about-cta">
             <a href="#contact" class="btn btn-lg">
               <span class="btn-label" data-it="Raccontami il tuo progetto">Tell Me About Your Project</span>
@@ -2154,8 +2163,8 @@
               <div class="step-circle">02</div>
               <div class="step-content">
                 <div class="step-tag tag tag-gold" data-it="Creazione">Creation</div>
-                <h3 data-it="Modellazione e render 3D">3D Modeling &amp; Rendering</h3>
-                <p data-it="Modello, texturizzo, illumino e renderizzo il tuo prodotto, scegliendo ogni inquadratura per vendere. Prima bozza in 48 ore.">I model, texture, light and render your product, choosing every angle to sell. First draft in 48 hours.</p>
+                <h3 data-it="Ideazione e realizzazione">Concept &amp; Creation</h3>
+                <p data-it="Ogni render e ogni animazione è pensato con cura intorno al tuo prodotto e al tuo pubblico, perché ogni inquadratura abbia un solo scopo: vendere. Prima bozza in 48 ore.">Every render and animation is carefully thought out around your product and your audience, so that each frame has one purpose: to sell. First draft in 48 hours.</p>
               </div>
             </div>
 
@@ -2172,8 +2181,8 @@
               <div class="step-circle">04</div>
               <div class="step-content">
                 <div class="step-tag tag tag-gold" data-it="Revisione">Revision</div>
-                <h3 data-it="Revisioni illimitate">Unlimited Revisions</h3>
-                <p data-it="Perfezioniamo ogni dettaglio: revisioni illimitate, senza costi aggiuntivi, finché non sei soddisfatto al 100%.">Fine-tuning until it's exactly right: unlimited rounds, no extra charge, until you're 100% happy.</p>
+                <h3 data-it="Due giri di revisione">Two Rounds of Revisions</h3>
+                <p data-it="Fino a due giri di revisione per perfezionare i dettagli, finché il risultato è quello giusto.">Up to two rounds of revisions to fine-tune the details, until the result is exactly right.</p>
               </div>
             </div>
           </div>
@@ -2203,41 +2212,44 @@
           </div>
         </header>
 
-        <!-- VIDEOS (4) -->
-        <div class="subsection-label">
-          <span data-it="Video">Videos</span> <span data-it="04 clip">04 clips</span>
-        </div>
+        <!-- VIDEOS (4), each with its caption -->
         <div class="vplayer" data-player>
           <div class="saas-stage">
             <div class="saas-window">
               <div class="saas-bar">
                 <span class="saas-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-                <span class="saas-bar-title" data-player-title>CGI product animation</span>
+                <span class="saas-bar-title" data-player-title>VMC product animation</span>
                 <span aria-hidden="true"></span>
               </div>
               <div class="saas-screen">
-                <iframe data-player-frame src="https://www.youtube.com/embed/KAX9nkLTZ1w?si=Y2lgfLtIzUD-VVj0&autoplay=0&rel=0&showinfo=0" title="CGI product animation" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe>
+                <iframe data-player-frame src="https://www.youtube.com/embed/KAX9nkLTZ1w?si=Y2lgfLtIzUD-VVj0&autoplay=0&rel=0&showinfo=0" title="VMC product animation" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe>
               </div>
             </div>
           </div>
           <ul class="vlist" role="list" aria-label="Choose a video" style="--n:4">
-            <li><button type="button" class="vitem is-active" aria-pressed="true" data-title="CGI product animation" data-title-it="Animazione di prodotto in CGI" data-src="https://www.youtube.com/embed/KAX9nkLTZ1w?si=Y2lgfLtIzUD-VVj0&autoplay=0&rel=0&showinfo=0">
+            <li><button type="button" class="vitem is-active" aria-pressed="true" data-title="VMC product animation" data-title-it="Animazione di prodotto VMC" data-src="https://www.youtube.com/embed/KAX9nkLTZ1w?si=Y2lgfLtIzUD-VVj0&autoplay=0&rel=0&showinfo=0">
               <img src="https://i.ytimg.com/vi/KAX9nkLTZ1w/hqdefault.jpg" alt="" loading="lazy" decoding="async">
-              <span class="vitem-label"><span class="vitem-num">01</span><span data-it="Animazione di prodotto in CGI">CGI product animation</span></span>
+              <span class="vitem-label"><span class="vitem-num">01</span><span data-it="Animazione di prodotto VMC">VMC product animation</span></span>
             </button></li>
             <li><button type="button" class="vitem" aria-pressed="false" data-title="Oerre Gemini · VMC unit animation" data-title-it="Oerre Gemini · animazione dell&#x27;unità VMC" data-src="https://www.youtube.com/embed/I4mRY-RAL6k?autoplay=0&rel=0&showinfo=0">
               <img src="https://i.ytimg.com/vi/I4mRY-RAL6k/hqdefault.jpg" alt="" loading="lazy" decoding="async">
               <span class="vitem-label"><span class="vitem-num">02</span><span data-it="Oerre Gemini · animazione dell&#x27;unità VMC">Oerre Gemini · VMC unit animation</span></span>
             </button></li>
-            <li><button type="button" class="vitem" aria-pressed="false" data-title="Oerre ONE M · technical animation" data-title-it="Oerre ONE M · animazione tecnica" data-src="https://www.youtube.com/embed/mLQyU-ZjfcA?autoplay=0&rel=0&showinfo=0">
+            <li><button type="button" class="vitem" aria-pressed="false" data-title="Oerre ONE M · fan coil animation" data-title-it="Oerre ONE M · animazione del ventilconvettore" data-src="https://www.youtube.com/embed/mLQyU-ZjfcA?autoplay=0&rel=0&showinfo=0">
               <img src="https://i.ytimg.com/vi/mLQyU-ZjfcA/hqdefault.jpg" alt="" loading="lazy" decoding="async">
-              <span class="vitem-label"><span class="vitem-num">03</span><span data-it="Oerre ONE M · animazione tecnica">Oerre ONE M · technical animation</span></span>
+              <span class="vitem-label"><span class="vitem-num">03</span><span data-it="Oerre ONE M · animazione del ventilconvettore">Oerre ONE M · fan coil animation</span></span>
             </button></li>
             <li><button type="button" class="vitem" aria-pressed="false" data-title="ICON U · technical animation" data-title-it="ICON U · animazione tecnica" data-src="https://www.youtube.com/embed/C9_hakViik8?autoplay=0&rel=0&showinfo=0">
               <img src="https://i.ytimg.com/vi/C9_hakViik8/hqdefault.jpg" alt="" loading="lazy" decoding="async">
               <span class="vitem-label"><span class="vitem-num">04</span><span data-it="ICON U · animazione tecnica">ICON U · technical animation</span></span>
             </button></li>
           </ul>
+          <div class="vp-captions">
+            <p class="vp-caption is-on" data-caption="0" data-it="&lt;strong&gt;Animazione di prodotto VMC.&lt;/strong&gt; Un&#x27;animazione in CGI realizzata per un&#x27;azienda della ventilazione meccanica controllata (VMC), che presenta il prodotto in modo chiaro e dettagliato."><strong>VMC product animation.</strong> A CGI animation made for a company in controlled mechanical ventilation (VMC), presenting the product clearly and in detail.</p>
+            <p class="vp-caption" data-caption="1" data-it="&lt;strong&gt;Oerre Gemini · Unità VMC.&lt;/strong&gt; Un&#x27;animazione 3D tecnica dell&#x27;unità di ventilazione Gemini, pensata per rendere facili da capire i suoi componenti e il suo funzionamento." aria-hidden="true"><strong>Oerre Gemini · VMC unit.</strong> A technical 3D animation of the Gemini ventilation unit, designed to make its components and the way it works easy to understand.</p>
+            <p class="vp-caption" data-caption="2" data-it="&lt;strong&gt;Oerre ONE M · Ventilconvettore.&lt;/strong&gt; Un&#x27;animazione 3D del ventilconvettore ONE M, realizzata per un brand del settore per presentare il prodotto e il suo design." aria-hidden="true"><strong>Oerre ONE M · Fan coil.</strong> A 3D animation of the ONE M fan coil unit, made for a brand in the sector to present the product and its design.</p>
+            <p class="vp-caption" data-caption="3" data-it="&lt;strong&gt;ICON U · Animazione tecnica.&lt;/strong&gt; Un&#x27;animazione di prodotto in CGI che presenta ICON U con visual puliti e precisi." aria-hidden="true"><strong>ICON U · Technical animation.</strong> A CGI product animation that presents ICON U with clean, precise visuals.</p>
+          </div>
         </div>
       </div>
     </section>
@@ -2260,9 +2272,6 @@
         </header>
 
         <!-- VIDEOS (3) -->
-        <div class="subsection-label">
-          <span data-it="Video">Videos</span> <span data-it="03 clip">03 clips</span>
-        </div>
         <div class="vplayer" data-player>
           <div class="saas-stage">
             <div class="saas-window">
@@ -2291,9 +2300,9 @@
             </button></li>
           </ul>
           <div class="vp-captions">
-            <p class="vp-caption" data-caption="0" data-it="<strong>Roku Gin · Billboard 3D anamorfico a Singapore.</strong> Un'animazione di prodotto realizzata interamente in CGI, proiettata su uno schermo 3D anamorfico sulla facciata di un edificio."><strong>Roku Gin · Anamorphic 3D billboard in Singapore.</strong> A product animation made entirely in CGI, projected on an anamorphic 3D screen on a city building.</p>
-            <p class="vp-caption" data-caption="1" data-it="<strong>Evernote · Video di presentazione del prodotto.</strong> Realizzato come esercizio assegnato da Bending Spoons: motion graphic 2D e motion 3D pensati per coinvolgere l'utente e convincerlo a fare l'upgrade del piano." hidden><strong>Evernote · Product presentation video.</strong> Created as an exercise assigned by Bending Spoons: 2D motion graphics and 3D motion designed to engage users and convince them to upgrade their plan.</p>
-            <p class="vp-caption" data-caption="2" data-it="<strong>Mataroa Gin · Animazione di prodotto in CGI.</strong> Un'animazione di prodotto realizzata interamente in 3D, in un ambiente completamente in CGI." hidden><strong>Mataroa Gin · CGI product animation.</strong> A product animation made entirely in 3D, set in a full-CGI environment.</p>
+            <p class="vp-caption is-on" data-caption="0" data-it="<strong>Roku Gin · Billboard 3D anamorfico a Singapore.</strong> Un'animazione di prodotto realizzata interamente in CGI, proiettata su uno schermo 3D anamorfico sulla facciata di un edificio."><strong>Roku Gin · Anamorphic 3D billboard in Singapore.</strong> A product animation made entirely in CGI, projected on an anamorphic 3D screen on a city building.</p>
+            <p class="vp-caption" data-caption="1" data-it="<strong>Evernote · Video di presentazione del prodotto.</strong> Realizzato come esercizio assegnato da Bending Spoons: motion graphic 2D e motion 3D pensati per coinvolgere l'utente e convincerlo a fare l'upgrade del piano." aria-hidden="true"><strong>Evernote · Product presentation video.</strong> Created as an exercise assigned by Bending Spoons: 2D motion graphics and 3D motion designed to engage users and convince them to upgrade their plan.</p>
+            <p class="vp-caption" data-caption="2" data-it="<strong>Mataroa Gin · Animazione di prodotto in CGI.</strong> Un'animazione di prodotto realizzata interamente in 3D, in un ambiente completamente in CGI." aria-hidden="true"><strong>Mataroa Gin · CGI product animation.</strong> A product animation made entirely in 3D, set in a full-CGI environment.</p>
           </div>
         </div>
       </div>
@@ -3252,9 +3261,14 @@
           next.setAttribute('src', item.dataset.src.replace('autoplay=0', 'autoplay=1'));
           old.replaceWith(next);
           if (barTitle) barTitle.textContent = titleOf(item);
-          captions.forEach(c => { c.hidden = c.dataset.caption !== String(i); });
+          captions.forEach(c => {
+            const on = c.dataset.caption === String(i);
+            c.classList.toggle('is-on', on);
+            if (on) c.removeAttribute('aria-hidden'); else c.setAttribute('aria-hidden', 'true');
+          });
           const r = player.getBoundingClientRect();
-          if (r.top < navH || r.bottom > vh) player.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' });
+          // scroll the page only (scrollIntoView would also shift the content inside the section, which clips its overflow)
+          if (r.top < navH || r.bottom > vh) window.scrollTo({ top: scrollY + r.top + r.height / 2 - vh / 2, behavior: reduceMotion ? 'auto' : 'smooth' });
         }));
       });
 
