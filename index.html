@@ -1193,6 +1193,12 @@
       transition: filter 0.5s;
     }
     .about-photo-frame:hover img { filter: grayscale(0%); }
+    /* The portrait is two layers cut from the same photo: the place behind, then me in front.
+       At rest they line up exactly. Both reach a little past the frame on every side (the frame
+       keeps its size and crops them), so they have room to drift apart without showing an edge. */
+    .about-depth { position: relative; overflow: hidden; }
+    .about-depth .depth-layer { position: absolute; inset: -5% -4%; pointer-events: none; }
+    .about-depth .depth-layer img { display: block; }
 
     .about-text p { max-width: 62ch; margin-bottom: 1.15rem; font-size: 0.92rem; line-height: 1.85; color: var(--ink-mid); }
     .about-text p:last-of-type { margin-bottom: 0; }
@@ -1667,6 +1673,12 @@
     .motion-ok .about-photo-wrap.visible .about-photo-frame { clip-path: inset(0); }
     .motion-ok .about-photo-frame img { scale: 1.12; transition: scale 1.6s var(--ease) 0.1s, filter 0.5s; }
     .motion-ok .about-photo-wrap.visible .about-photo-frame img { scale: 1; }
+    /* …then its two layers drift apart while the page scrolls (--ds, -1 to 1) and, with a mouse,
+       lean on the pointer (--dx, --dy): the place behind goes one way, I go the other.
+       The shifts stay inside the overscan above (5% / 4% of the frame on each side). */
+    .motion-ok .about-depth .depth-layer { will-change: translate; }
+    .motion-ok .about-depth .depth-bg  { translate: calc(var(--dx, 0) * -2.4%) calc(var(--ds, 0) * -3% + var(--dy, 0) * -1.2%); }
+    .motion-ok .about-depth .depth-fig { translate: calc(var(--dx, 0) * 1.5%) calc(var(--ds, 0) * 2% + var(--dy, 0) * 0.8%); }
 
     /* Process: each step comes into focus when the line reaches it (still readable before),
        and the step the line has just reached gets a soft halo */
@@ -1974,8 +1986,13 @@
 
         <!-- Photo -->
         <div class="about-photo-wrap reveal">
-          <div class="about-photo-frame">
-            <img src="Assets/Chi%20sono.webp" alt="Lorenzo Cordioli, the 3D artist behind Side 3D Studio" data-it-alt="Lorenzo Cordioli, l’artista 3D dietro Side 3D Studio" loading="lazy">
+          <div class="about-photo-frame about-depth">
+            <div class="depth-layer depth-bg" aria-hidden="true">
+              <img src="Assets/Chi-sono-Sfondo.webp" alt="" loading="lazy" decoding="async">
+            </div>
+            <div class="depth-layer depth-fig">
+              <img src="Assets/Chi-sono-Figura.webp" alt="Lorenzo Cordioli, the 3D artist behind Side 3D Studio" data-it-alt="Lorenzo Cordioli, l’artista 3D dietro Side 3D Studio" loading="lazy" decoding="async">
+            </div>
           </div>
         </div>
 
@@ -3349,6 +3366,46 @@
         ks.forEach((k, i) => { if (k !== null) depthBands[i].style.setProperty('--pyk', k.toFixed(3)); });   // …then write
       }
 
+      // About: the portrait's two layers drift apart while the page scrolls and, with a mouse,
+      // lean on the pointer. Scroll and pointer set the targets; the layers ease towards them
+      // and the loop stops as soon as they settle.
+      const aboutDepth = reduceMotion ? null : document.querySelector('.about-depth');
+      const depthNow = { s: 0, x: 0, y: 0 }, depthTo = { s: 0, x: 0, y: 0 };
+      let depthRaf = 0, depthT = 0;
+      function stepAboutDepth(now) {
+        const dt = depthT ? clamp(now - depthT, 0, 64) : 16.7;
+        depthT = now;
+        const k = 1 - Math.pow(0.9, dt / 16.7);                 // the same glide at any refresh rate
+        let moving = false;
+        for (const key in depthNow) {
+          const d = depthTo[key] - depthNow[key];
+          if (Math.abs(d) < 0.001) depthNow[key] = depthTo[key];
+          else { depthNow[key] += d * k; moving = true; }
+        }
+        aboutDepth.style.setProperty('--ds', depthNow.s.toFixed(4));
+        aboutDepth.style.setProperty('--dx', depthNow.x.toFixed(4));
+        aboutDepth.style.setProperty('--dy', depthNow.y.toFixed(4));
+        if (moving) depthRaf = requestAnimationFrame(stepAboutDepth);
+        else { depthRaf = 0; depthT = 0; }
+      }
+      function moveAboutDepth() { if (!depthRaf) depthRaf = requestAnimationFrame(stepAboutDepth); }
+      function updateAboutDepth() {
+        if (!aboutDepth) return;
+        const r = aboutDepth.getBoundingClientRect();
+        if (r.bottom < 0 || r.top > vh) return;
+        depthTo.s = clamp((r.top + r.height / 2 - vh / 2) / vh, -1, 1);
+        moveAboutDepth();
+      }
+      if (aboutDepth && finePointer) {
+        aboutDepth.addEventListener('pointermove', (e) => {
+          const r = aboutDepth.getBoundingClientRect();
+          depthTo.x = clamp((e.clientX - r.left) / r.width) * 2 - 1;
+          depthTo.y = clamp((e.clientY - r.top) / r.height) * 2 - 1;
+          moveAboutDepth();
+        });
+        aboutDepth.addEventListener('pointerleave', () => { depthTo.x = 0; depthTo.y = 0; moveAboutDepth(); });
+      }
+
       // Reading progress along the bottom edge of the nav
       let docMax = 1;
       function measureProgress() { docMax = Math.max(1, document.documentElement.scrollHeight - vh); }
@@ -3396,6 +3453,7 @@
         updateProgress(sy);
         updateSaas();
         updateBandDepth();
+        updateAboutDepth();
         updateFills();
       }
       window.addEventListener('scroll', () => {
